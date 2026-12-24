@@ -1,0 +1,18 @@
+{
+  "Metadata": {
+    "title": "Beaat",
+    "description": "Beaat marketplace for buying and selling"
+  },
+  "Header": {
+    "home": "Home",
+    "ads": "Browse ads",
+    "features": "Features",
+    "packages": "Packages",
+    "help": "Help",
+    "search": "Search",
+    "login": "Log in",
+    "register": "Create account",
+    "menu": "Menu",
+    "close": "Close"
+  }
+}

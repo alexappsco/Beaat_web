@@ -1,0 +1,54 @@
+import { notFound } from 'next/navigation';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations } from 'next-intl/server';
+
+import ThemeProvider from 'src/theme';
+import Header from 'src/layouts/header';
+import { routing } from 'src/i18n/routing';
+import { LocaleType, localesSettings } from 'src/i18n/config-locale';
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+  children: React.ReactNode;
+}) {
+  const { locale } = await params;
+
+  if (!routing.locales.includes(locale as LocaleType)) {
+    notFound();
+  }
+
+  const messages = await getMessages();
+  const { dir } = localesSettings[locale];
+
+  return (
+    <NextIntlClientProvider messages={messages}>
+      <ThemeProvider direction={dir}>
+        <div dir={dir} lang={locale}>
+          <Header />
+          {children}
+        </div>
+      </ThemeProvider>
+    </NextIntlClientProvider>
+  );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
+
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
