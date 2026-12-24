@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 
 import ThemeProvider from 'src/theme';
 import Header from 'src/layouts/header';
@@ -20,11 +20,10 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = await getMessages();
   const { dir } = localesSettings[locale];
 
   return (
-    <NextIntlClientProvider messages={messages}>
+    <NextIntlClientProvider>
       <ThemeProvider direction={dir}>
         <div dir={dir} lang={locale}>
           <Header />
