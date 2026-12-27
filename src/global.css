@@ -34,3 +34,98 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+.auth-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  outline: none;
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-white);
+}
+
+.auth-input.has-toggle {
+  padding-inline-end: 48px;
+}
+
+.auth-input::placeholder {
+  color: #94a3b8;
+}
+
+.auth-input:focus {
+  border-color: var(--color-primary);
+}
+
+.auth-input.is-error {
+  border-color: var(--color-danger);
+}
+
+.auth-phone {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  background: var(--color-white);
+  overflow: hidden;
+  direction: ltr;
+}
+
+.auth-phone.is-error {
+  border-color: var(--color-danger);
+}
+
+.auth-phone:focus-within {
+  border-color: var(--color-primary);
+}
+
+.auth-phone-code {
+  padding: 0 16px;
+  font-weight: 600;
+  color: var(--color-ink);
+  border-inline-end: 1px solid var(--color-line);
+}
+
+.auth-phone-input {
+  flex: 1;
+  height: 100%;
+  padding: 0 16px;
+  border: 0;
+  outline: none;
+  font: inherit;
+  color: var(--color-ink);
+  background: transparent;
+  text-align: right;
+}
+
+.auth-phone-input::placeholder {
+  color: #94a3b8;
+}
+
+.auth-otp {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.auth-otp-input {
+  width: 52px;
+  height: 56px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-ink);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  outline: none;
+  background: #f8fafc;
+}
+
+.auth-otp-input.is-filled,
+.auth-otp-input:focus {
+  border-color: var(--color-primary);
+  background: var(--color-white);
+}
