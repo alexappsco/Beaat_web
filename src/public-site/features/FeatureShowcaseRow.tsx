@@ -11,8 +11,9 @@ export interface FeatureShowcaseItem {
   description: string;
   bullets: string[];
   icon: string;
-  highlightValue: string;
-  highlightLabel: string;
+  highlightValue?: string;
+  highlightLabel?: string;
+  visual?: React.ReactNode;
   reverse?: boolean;
   bgGray?: boolean;
 }
@@ -25,6 +26,7 @@ export default function FeatureShowcaseRow({
   icon,
   highlightValue,
   highlightLabel,
+  visual,
   reverse = false,
   bgGray = false,
 }: FeatureShowcaseItem) {
@@ -45,7 +47,22 @@ export default function FeatureShowcaseRow({
           spacing={6}
         >
           {/* Text */}
-          <Stack spacing={2.25} alignItems="flex-start" sx={{ maxWidth: 540, width: '100%' }}>
+          <Stack spacing={2} alignItems="flex-start" sx={{ maxWidth: 520, width: '100%' }}>
+            <Box
+              sx={{
+                width: 48,
+                height: 48,
+                borderRadius: '14px',
+                bgcolor: '#eff6ff',
+                color: '#2563eb',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Icon icon={icon} width={24} height={24} />
+            </Box>
+
             <Box
               component="span"
               sx={{
@@ -94,43 +111,55 @@ export default function FeatureShowcaseRow({
             </Stack>
           </Stack>
 
-          {/* Visual Card */}
+          {/* Visual Container */}
           <Box
             sx={{
               width: '100%',
-              maxWidth: 480,
+              maxWidth: 500,
               borderRadius: '28px',
-              border: '1px solid #e8eef5',
-              bgcolor: bgGray ? '#ffffff' : '#f8fafc',
-              p: 4,
-              boxShadow: '0px 12px 32px rgba(15, 23, 41, 0.05)',
+              bgcolor: '#eff6ff',
+              p: { xs: 3, sm: 4 },
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
             }}
           >
-            <Stack spacing={3} alignItems="center" textAlign="center">
+            {visual ?? (
               <Box
                 sx={{
-                  width: 72,
-                  height: 72,
+                  width: '100%',
                   borderRadius: '22px',
-                  bgcolor: '#eff6ff',
-                  color: '#2563eb',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  bgcolor: '#ffffff',
+                  p: 4,
+                  boxShadow: '0px 12px 32px rgba(15, 23, 41, 0.06)',
                 }}
               >
-                <Icon icon={icon} width={38} height={38} />
+                <Stack spacing={2.5} alignItems="center" textAlign="center">
+                  <Box
+                    sx={{
+                      width: 64,
+                      height: 64,
+                      borderRadius: '18px',
+                      bgcolor: '#eff6ff',
+                      color: '#2563eb',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Icon icon={icon} width={32} height={32} />
+                  </Box>
+                  <Box>
+                    <Typography sx={{ fontSize: '30px', fontWeight: 700, color: '#1e293b' }}>
+                      {highlightValue}
+                    </Typography>
+                    <Typography sx={{ mt: 0.5, fontSize: '15px', color: '#64748b' }}>
+                      {highlightLabel}
+                    </Typography>
+                  </Box>
+                </Stack>
               </Box>
-
-              <Box>
-                <Typography sx={{ fontSize: '32px', fontWeight: 700, color: '#1e293b' }}>
-                  {highlightValue}
-                </Typography>
-                <Typography sx={{ mt: 0.5, fontSize: '15px', color: '#64748b' }}>
-                  {highlightLabel}
-                </Typography>
-              </Box>
-            </Stack>
+            )}
           </Box>
         </Stack>
       </Container>
