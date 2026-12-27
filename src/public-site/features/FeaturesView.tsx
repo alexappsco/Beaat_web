@@ -1,10 +1,10 @@
 'use client';
 
 import React from 'react';
-import { Box, Slider, Stack, Typography } from '@mui/material';
+import Link from 'next/link';
+import { Box, Button, Container, Slider, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
 import PublicFooter from '../components/PublicFooter';
-import AppCtaSection from '../components/AppCtaSection';
 import FeaturesHeroSection from './FeaturesHeroSection';
 import FeatureShowcaseRow, { FeatureShowcaseItem } from './FeatureShowcaseRow';
 
@@ -272,6 +272,156 @@ function ChatVisual() {
   );
 }
 
+function WalletRewardsVisual() {
+  return (
+    <Stack direction="row" spacing={1.5} alignItems="center" justifyContent="center">
+      {/* Wallet Phone */}
+      <Box
+        sx={{
+          width: { xs: 145, sm: 185 },
+          borderRadius: '28px',
+          border: '5px solid #0f172a',
+          bgcolor: '#ffffff',
+          p: 1.5,
+          boxShadow: '0px 20px 40px rgba(15, 23, 41, 0.14)',
+        }}
+      >
+        <Stack spacing={1.25}>
+          <Typography sx={{ fontSize: '11px', fontWeight: 700, color: '#1e293b', textAlign: 'center' }}>
+            المحفظة
+          </Typography>
+          <Box
+            sx={{
+              borderRadius: '14px',
+              p: 1.5,
+              color: '#ffffff',
+              background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+            }}
+          >
+            <Typography sx={{ fontSize: '9px', color: '#dbeafe' }}>إجمالي الرصيد</Typography>
+            <Typography sx={{ fontSize: '18px', fontWeight: 700 }}>103.500 د.ك</Typography>
+          </Box>
+          <Typography sx={{ fontSize: '10px', fontWeight: 600, color: '#1e293b' }}>
+            شراء رصيد
+          </Typography>
+          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0.5 }}>
+            {['82', '41', '21'].map((amt) => (
+              <Box
+                key={amt}
+                sx={{
+                  borderRadius: '8px',
+                  border: '1px solid #e2e8f0',
+                  py: 0.5,
+                  textAlign: 'center',
+                  fontSize: '10px',
+                  fontWeight: 600,
+                  color: '#1e293b',
+                }}
+              >
+                {amt} د.ك
+              </Box>
+            ))}
+          </Box>
+        </Stack>
+      </Box>
+
+      {/* Rewards Phone */}
+      <Box
+        sx={{
+          width: { xs: 145, sm: 185 },
+          borderRadius: '28px',
+          border: '5px solid #0f172a',
+          bgcolor: '#ffffff',
+          p: 1.5,
+          boxShadow: '0px 20px 40px rgba(15, 23, 41, 0.14)',
+        }}
+      >
+        <Stack spacing={1.25}>
+          <Typography sx={{ fontSize: '11px', fontWeight: 700, color: '#1e293b', textAlign: 'center' }}>
+            مركز المكافآت
+          </Typography>
+          <Box
+            sx={{
+              borderRadius: '14px',
+              p: 1.5,
+              color: '#ffffff',
+              background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+            }}
+          >
+            <Typography sx={{ fontSize: '9px', color: '#dbeafe' }}>نقاطك الحالية</Typography>
+            <Typography sx={{ fontSize: '18px', fontWeight: 700 }}>2,450 نقطة</Typography>
+          </Box>
+          <Box
+            sx={{
+              borderRadius: '12px',
+              bgcolor: '#0f172a',
+              p: 1.25,
+              color: '#ffffff',
+            }}
+          >
+            <Typography sx={{ fontSize: '10px', fontWeight: 700, color: '#fbbf24' }}>
+              عطلة نهاية الأسبوع:
+            </Typography>
+            <Typography sx={{ fontSize: '9px', color: '#cbd5e1' }}>
+              نقاط مضاعفة!
+            </Typography>
+          </Box>
+        </Stack>
+      </Box>
+    </Stack>
+  );
+}
+
+function VerificationVisual() {
+  return (
+    <Box
+      sx={{
+        width: 250,
+        borderRadius: '32px',
+        border: '6px solid #0f172a',
+        bgcolor: '#ffffff',
+        p: 2,
+        boxShadow: '0px 24px 48px rgba(15, 23, 41, 0.16)',
+      }}
+    >
+      <Stack spacing={1.5}>
+        <Typography sx={{ fontSize: '13px', fontWeight: 700, color: '#1e293b', textAlign: 'center' }}>
+          التحقق والموثوقية
+        </Typography>
+        <Typography sx={{ fontSize: '10px', color: '#64748b', textAlign: 'center' }}>
+          أكمل خطوات التحقق لزيادة موثوقية حسابك
+        </Typography>
+        <Box sx={{ borderRadius: '14px', border: '1px solid #e2e8f0', p: 1.5 }}>
+          <Typography sx={{ fontSize: '12px', fontWeight: 700, color: '#1e293b' }}>
+            التحقق من الهوية
+          </Typography>
+          <Typography sx={{ fontSize: '10px', color: '#64748b', mt: 0.25 }}>
+            خطوة أساسية لتوثيق ملكية الحساب
+          </Typography>
+        </Box>
+        <Stack spacing={0.75} sx={{ fontSize: '10px', color: '#475569' }}>
+          <Typography sx={{ fontSize: '10px' }}>• شارة موثق تظهر بجانب اسمك</Typography>
+          <Typography sx={{ fontSize: '10px' }}>• ثقة أكبر من المشترين والبائعين</Typography>
+          <Typography sx={{ fontSize: '10px' }}>• مزايا إضافية في لوحة التحكم</Typography>
+        </Stack>
+        <Box
+          sx={{
+            borderRadius: '12px',
+            bgcolor: '#2563eb',
+            py: 1,
+            textAlign: 'center',
+            fontSize: '12px',
+            fontWeight: 600,
+            color: '#ffffff',
+          }}
+        >
+          ابدأ التحقق
+        </Box>
+      </Stack>
+    </Box>
+  );
+}
+
 const FEATURES_LIST: FeatureShowcaseItem[] = [
   {
     id: 'search',
@@ -337,36 +487,34 @@ const FEATURES_LIST: FeatureShowcaseItem[] = [
     bgGray: true,
   },
   {
-    id: 'stores',
-    badge: 'للمعارض والشركات',
-    title: 'حسابات متاجر وإعلانات',
-    description:
-      'أدر مخزونك ومعرضك باحترافية عبر صفحة متجر مخصصة، إحصائيات متقدمة، وإدارة كاملة للإعلانات.',
+    id: 'wallet',
+    badge: 'ادفع واكسب',
+    title: 'محفظة، نقاط، ومكافآت',
+    description: 'اشحن رصيدك وادفع بأمان، واكسب نقاطاً على نشاطك.',
     bullets: [
-      'صفحة متجر خاصة بهويتك التجارية',
-      'لوحة تحكم لمتابعة المشاهدات والاتصالات',
-      'باقات مرنة تناسب حجم عملك',
+      'شراء رصيد بالبطاقة أو Apple Pay',
+      'سجل عمليات كامل',
+      'نقاط ومستويات برونزي وفضي وذهبي',
+      'كود دعوة لك ولأصدقائك',
     ],
-    icon: 'solar:shop-bold-duotone',
-    highlightValue: '100%',
-    highlightLabel: 'إدارة احترافية لمتجرك وإعلاناتك',
+    icon: 'solar:wallet-linear',
+    visual: <WalletRewardsVisual />,
     reverse: false,
     bgGray: false,
   },
   {
     id: 'verification',
-    badge: 'أمان وثقة',
+    badge: 'ثقة',
     title: 'توثيق وخصوصية',
-    description:
-      'نظام توثيق موثوق للحسابات يمنحك شارة الثقة ويزيد من مصداقية إعلاناتك أمام المشترين.',
+    description: 'وثّق حسابك وتحكم بما يظهر للآخرين.',
     bullets: [
-      'توثيق الهوية أو السجل التجاري',
-      'شارة بائع موثوق على جميع إعلاناتك',
-      'مراجعة مستمرة لضمان جودة الإعلانات',
+      'توثيق الهاتف والبريد والهوية',
+      'شارة «موثّق» على ملفك',
+      'مصادقة ثنائية وأجهزة موثوقة',
+      'تنزيل بياناتك أو حذف حسابك',
     ],
-    icon: 'solar:shield-check-bold-duotone',
-    highlightValue: '99%',
-    highlightLabel: 'نسبة رضا المستخدمين عن الأمان',
+    icon: 'solar:shield-check-linear',
+    visual: <VerificationVisual />,
     reverse: true,
     bgGray: true,
   },
@@ -380,7 +528,34 @@ export default function FeaturesView() {
         {FEATURES_LIST.map((item) => (
           <FeatureShowcaseRow key={item.id} {...item} />
         ))}
-        <AppCtaSection />
+        {/* Ready to Start CTA */}
+        <Box component="section" sx={{ width: '100%', bgcolor: '#2563eb', py: 7, color: '#ffffff' }}>
+          <Container maxWidth="md">
+            <Stack spacing={2.5} alignItems="center" textAlign="center">
+              <Typography sx={{ fontSize: { xs: '28px', sm: '36px' }, fontWeight: 700 }}>
+                جاهز تبدأ؟
+              </Typography>
+              <Button
+                component={Link}
+                href="/auth/register"
+                variant="contained"
+                sx={{
+                  height: 48,
+                  borderRadius: '14px',
+                  bgcolor: '#ffffff',
+                  px: 4,
+                  fontSize: '15px',
+                  fontWeight: 600,
+                  color: '#2563eb',
+                  textTransform: 'none',
+                  '&:hover': { bgcolor: '#f8fafc' },
+                }}
+              >
+                أنشئ حسابك مجاناً
+              </Button>
+            </Stack>
+          </Container>
+        </Box>
       </Box>
       <PublicFooter />
     </Box>
