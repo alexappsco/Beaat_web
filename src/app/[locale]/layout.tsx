@@ -3,7 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
 import ThemeProvider from 'src/theme';
-import Header from 'src/layouts/header';
+import AppChrome from 'src/layouts/app-chrome';
 import { routing } from 'src/i18n/routing';
 import { LocaleType, localesSettings } from 'src/i18n/config-locale';
 
@@ -26,8 +26,7 @@ export default async function LocaleLayout({
     <NextIntlClientProvider>
       <ThemeProvider direction={dir}>
         <div dir={dir} lang={locale}>
-          <Header />
-          {children}
+          <AppChrome>{children}</AppChrome>
         </div>
       </ThemeProvider>
     </NextIntlClientProvider>

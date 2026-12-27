@@ -1,3 +1,5 @@
-export default function Page() {
-  return null;
+import LoginView from 'src/sections/auth/login-view';
+
+export default function LoginPage() {
+  return <LoginView />;
 }
