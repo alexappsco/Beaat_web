@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
+import { MotionTypewriter } from '../components/MotionPrimitives';
 
 export default function FeaturesHeroSection() {
   return (
@@ -23,9 +24,10 @@ export default function FeaturesHeroSection() {
               fontWeight: 700,
               lineHeight: { xs: '44px', sm: '64px' },
               color: '#1e293b',
+              minHeight: { xs: 44, sm: 64 },
             }}
           >
-            كل ما تحتاجه لتبيع وتشتري
+            <MotionTypewriter lines={[{ text: 'كل ما تحتاجه لتبيع وتشتري' }]} />
           </Typography>
 
           <Typography

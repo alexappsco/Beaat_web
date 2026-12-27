@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Box, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
+import { MotionHeading } from './MotionPrimitives';
 
 interface SectionTitleProps {
   title: string;
@@ -26,7 +27,7 @@ export default function SectionTitle({
       spacing={2}
       sx={{ width: '100%' }}
     >
-      <Box>
+      <MotionHeading>
         <Typography
           variant="h2"
           sx={{
@@ -50,7 +51,7 @@ export default function SectionTitle({
             {subtitle}
           </Typography>
         )}
-      </Box>
+      </MotionHeading>
 
       {actionLabel && actionHref && (
         <Link

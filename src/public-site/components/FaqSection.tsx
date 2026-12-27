@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Box, Container, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
 import SectionTitle from './SectionTitle';
+import { MotionCard } from './MotionPrimitives';
 
 export interface FaqItemData {
   question: string;
@@ -61,18 +62,18 @@ export default function FaqSection({
             {items.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <Box
-                  key={item.question}
-                  sx={{
-                    borderRadius: '20px',
-                    border: '1px solid #e8eef5',
-                    bgcolor: '#ffffff',
-                    px: 3,
-                    py: 2.5,
-                    transition: 'box-shadow 0.2s',
-                    '&:hover': { boxShadow: '0px 4px 12px rgba(15, 23, 41, 0.05)' },
-                  }}
-                >
+                <MotionCard key={item.question} index={idx} hoverLift={false}>
+                  <Box
+                    sx={{
+                      borderRadius: '20px',
+                      border: '1px solid #e8eef5',
+                      bgcolor: '#ffffff',
+                      px: 3,
+                      py: 2.5,
+                      transition: 'box-shadow 0.2s',
+                      '&:hover': { boxShadow: '0px 4px 12px rgba(15, 23, 41, 0.05)' },
+                    }}
+                  >
                   <Box
                     component="button"
                     type="button"
@@ -126,6 +127,7 @@ export default function FaqSection({
                     </Typography>
                   )}
                 </Box>
+                </MotionCard>
               );
             })}
           </Stack>

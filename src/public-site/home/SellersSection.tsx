@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
+import { MotionCard, MotionHeading } from '../components/MotionPrimitives';
 
 const SELLER_FEATURES = [
   'تابع المشاهدات والمكالمات والمفضلة لكل إعلان',
@@ -49,17 +50,19 @@ export default function SellersSection() {
               للبائعين
             </Box>
 
-            <Typography
-              variant="h2"
-              sx={{
-                fontSize: { xs: '28px', sm: '34px' },
-                fontWeight: 700,
-                lineHeight: { xs: '40px', sm: '46px' },
-                color: '#1e293b',
-              }}
-            >
-              لوحة تحكم كاملة لإدارة إعلاناتك
-            </Typography>
+            <MotionHeading>
+              <Typography
+                variant="h2"
+                sx={{
+                  fontSize: { xs: '28px', sm: '34px' },
+                  fontWeight: 700,
+                  lineHeight: { xs: '40px', sm: '46px' },
+                  color: '#1e293b',
+                }}
+              >
+                لوحة تحكم كاملة لإدارة إعلاناتك
+              </Typography>
+            </MotionHeading>
 
             <Stack spacing={1.5} sx={{ pt: 0.5 }}>
               {SELLER_FEATURES.map((item) => (
@@ -98,15 +101,15 @@ export default function SellersSection() {
           </Stack>
 
           {/* Left Side: Dashboard Analytics Card */}
-          <Box
-            sx={{
-              width: '100%',
-              maxWidth: 520,
-              borderRadius: '28px',
-              bgcolor: '#f1f5f9',
-              p: { xs: 2.5, sm: 3.5 },
-            }}
-          >
+          <MotionCard index={1} style={{ width: '100%', maxWidth: 520 }}>
+            <Box
+              sx={{
+                width: '100%',
+                borderRadius: '28px',
+                bgcolor: '#f1f5f9',
+                p: { xs: 2.5, sm: 3.5 },
+              }}
+            >
             <Stack spacing={2.5}>
               {/* Top Stats */}
               <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
@@ -238,6 +241,7 @@ export default function SellersSection() {
               </Box>
             </Stack>
           </Box>
+          </MotionCard>
         </Stack>
       </Container>
     </Box>
