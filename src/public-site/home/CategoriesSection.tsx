@@ -12,56 +12,49 @@ const CATEGORIES = [
     title: 'سيارات',
     subtitle: 'مركبات جديدة ومستعملة',
     icon: 'solar:car-bold-duotone',
-    image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80',
+    image: '/imgs/0bfe271d7b01029e0cbacd4d9850d89e8310baef.png',
   },
   {
     id: 'real-estate',
     title: 'عقارات',
     subtitle: 'بيع وإيجار وإدارة',
     icon: 'solar:buildings-2-bold-duotone',
-    image:
-      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80',
+    image: '/imgs/194352ffeffc522cc57a294f8c2b6007fc9a15a4.png',
   },
   {
     id: 'electronics',
     title: 'إلكترونيات',
     subtitle: 'جوالات وكمبيوترات وأجهزة',
     icon: 'solar:smartphone-bold-duotone',
-    image:
-      'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=600&q=80',
+    image: '/imgs/1bf780db30b665fcc51d675b38e1c6b0b04b8443.png',
   },
   {
     id: 'jobs',
     title: 'وظائف',
     subtitle: 'فرص عمل وتوظيف',
     icon: 'solar:case-bold-duotone',
-    image:
-      'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=600&q=80',
+    image: '/imgs/57cfb319069a234e25a2d937d2e0abb9c8ef3dcb.png',
   },
   {
     id: 'fashion',
     title: 'موضة وأزياء',
     subtitle: 'ملابس وإكسسوارات',
     icon: 'solar:t-shirt-bold-duotone',
-    image:
-      'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=600&q=80',
+    image: '/imgs/8a237d27615be44272077e8637f48283dc1931bb.png',
   },
   {
     id: 'services',
     title: 'خدمات',
     subtitle: 'صيانة وخدمات منزلية',
     icon: 'solar:wrench-bold-duotone',
-    image:
-      'https://images.unsplash.com/photo-1581578731548-c646400cc692?auto=format&fit=crop&w=600&q=80',
+    image: '/imgs/b262e2441fcd12d5fd46dd175e49d7b2caebe32b.png',
   },
   {
     id: 'hobbies',
     title: 'هوايات',
     subtitle: 'ألعاب ورياضة وهوايات',
     icon: 'solar:bicycle-bold-duotone',
-    image:
-      'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80',
+    image: '/imgs/c469b2b161a443c2d497a6667c894f0f04ad625a.png',
   },
 ];
 
