@@ -109,91 +109,16 @@ export default function AppCtaSection() {
 
             {/* Left Side: Phone Mockup Peeking Up */}
             <Box
+              component="img"
+              src="/imgs/Phone (3).png"
+              alt="تطبيق بيعات - مركز المكافآت"
               sx={{
-                width: { xs: 260, sm: 290 },
-                borderTopLeftRadius: '34px',
-                borderTopRightRadius: '34px',
-                border: '6px solid #1e293b',
-                borderBottom: 'none',
-                bgcolor: '#ffffff',
-                p: 2.5,
-                pb: 3,
-                color: '#1e293b',
-                boxShadow: '0px -10px 40px rgba(0, 0, 0, 0.35)',
+                width: { xs: 240, sm: 290 },
+                height: 'auto',
+                display: 'block',
+                filter: 'drop-shadow(0px -10px 40px rgba(0, 0, 0, 0.35))',
               }}
-            >
-              <Stack spacing={2}>
-                <Stack direction="row" alignItems="center" justifyContent="space-between">
-                  <Box>
-                    <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#1e293b' }}>
-                      مركز المكافآت
-                    </Typography>
-                    <Typography sx={{ fontSize: '10px', color: '#64748b' }}>
-                      استمتع بمزايا حصرية لنشاطك
-                    </Typography>
-                  </Box>
-                  <Box
-                    sx={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: '50%',
-                      bgcolor: '#eff6ff',
-                      color: '#2563eb',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <Icon icon="solar:user-bold" width={16} height={16} />
-                  </Box>
-                </Stack>
-
-                <Box
-                  sx={{
-                    borderRadius: '18px',
-                    p: 2,
-                    color: '#ffffff',
-                    background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-                  }}
-                >
-                  <Stack direction="row" alignItems="center" justifyContent="space-between">
-                    <Box
-                      sx={{
-                        width: 28,
-                        height: 28,
-                        borderRadius: '8px',
-                        bgcolor: 'rgba(255,255,255,0.2)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <Icon icon="solar:star-bold" width={16} height={16} />
-                    </Box>
-                    <Typography sx={{ fontSize: '11px', color: '#dbeafe' }}>
-                      نقاطك الحالية
-                    </Typography>
-                  </Stack>
-
-                  <Typography sx={{ mt: 1, fontSize: '24px', fontWeight: 700 }}>
-                    2,450{' '}
-                    <Box component="span" sx={{ fontSize: '12px', fontWeight: 500 }}>
-                      نقطة
-                    </Box>
-                  </Typography>
-
-                  <Stack spacing={0.5} sx={{ mt: 1.5 }}>
-                    <Stack direction="row" justifyContent="space-between" sx={{ fontSize: '10px', color: '#dbeafe' }}>
-                      <span>المستوى القادم: ذهبي</span>
-                      <span>75%</span>
-                    </Stack>
-                    <Box sx={{ height: 6, width: '100%', borderRadius: '999px', bgcolor: 'rgba(255,255,255,0.25)' }}>
-                      <Box sx={{ height: '100%', width: '75%', borderRadius: '999px', bgcolor: '#ffffff' }} />
-                    </Box>
-                  </Stack>
-                </Box>
-              </Stack>
-            </Box>
+            />
           </Stack>
         </Box>
       </Container>

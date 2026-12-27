@@ -223,10 +223,9 @@ export default function HeroSection() {
               justifyContent: 'center',
               width: '100%',
               maxWidth: 540,
-              minHeight: { xs: 420, sm: 500 },
+              minHeight: { xs: 380, sm: 480 },
             }}
           >
-            {/* Glow */}
             <Box
               sx={{
                 position: 'absolute',
@@ -237,126 +236,32 @@ export default function HeroSection() {
                 filter: 'blur(60px)',
               }}
             />
-
-            {/* Back Phone (Home Screen) */}
             <Box
+              component="img"
+              src="/imgs/Phone (1).png"
+              alt="شاشة الرئيسية لتطبيق بيعات"
               sx={{
                 position: 'relative',
                 zIndex: 1,
-                width: { xs: 210, sm: 245 },
-                borderRadius: '34px',
-                border: '6px solid #0f172a',
-                bgcolor: '#ffffff',
-                p: 1.5,
-                boxShadow: '0px 24px 48px rgba(15, 23, 41, 0.16)',
-                transform: 'translateX(32px) translateY(-16px)',
+                width: { xs: 190, sm: 245 },
+                height: 'auto',
+                transform: 'translateX(28px) translateY(-16px)',
+                filter: 'drop-shadow(0px 24px 48px rgba(15, 23, 41, 0.16))',
               }}
-            >
-              <Stack spacing={1.5}>
-                <Stack direction="row" alignItems="center" justifyContent="space-between">
-                  <Typography sx={{ fontSize: '11px', fontWeight: 700, color: '#1e293b' }}>
-                    أحمد بن فهد
-                  </Typography>
-                  <Icon icon="solar:bell-bold" width={14} height={14} style={{ color: '#2563eb' }} />
-                </Stack>
-                <Box
-                  sx={{
-                    borderRadius: '10px',
-                    bgcolor: '#f1f5f9',
-                    px: 1.25,
-                    py: 0.75,
-                    fontSize: '10px',
-                    color: '#64748b',
-                  }}
-                >
-                  ماذا تبحث عنه اليوم؟
-                </Box>
-                <Typography sx={{ fontSize: '11px', fontWeight: 700, color: '#1e293b' }}>
-                  أقوى الإعلانات
-                </Typography>
-                <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1 }}>
-                  <Box sx={{ borderRadius: '10px', bgcolor: '#eff6ff', p: 1 }}>
-                    <Typography sx={{ fontSize: '10px', fontWeight: 600, color: '#1e293b' }}>
-                      تويوتا لاندكروزر
-                    </Typography>
-                    <Typography sx={{ fontSize: '10px', fontWeight: 700, color: '#2563eb' }}>
-                      325,000 د.ك
-                    </Typography>
-                  </Box>
-                  <Box sx={{ borderRadius: '10px', bgcolor: '#f8fafc', p: 1 }}>
-                    <Typography sx={{ fontSize: '10px', fontWeight: 600, color: '#1e293b' }}>
-                      مفروشات فاخرة
-                    </Typography>
-                    <Typography sx={{ fontSize: '10px', fontWeight: 700, color: '#2563eb' }}>
-                      خصم 30%
-                    </Typography>
-                  </Box>
-                </Box>
-                <Typography sx={{ fontSize: '11px', fontWeight: 700, color: '#1e293b' }}>
-                  الأقسام
-                </Typography>
-                <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0.75 }}>
-                  {['سيارات', 'عقارات', 'إلكترونيات'].map((c) => (
-                    <Box
-                      key={c}
-                      sx={{
-                        borderRadius: '8px',
-                        bgcolor: '#0f172a',
-                        py: 1.5,
-                        textAlign: 'center',
-                        fontSize: '10px',
-                        fontWeight: 600,
-                        color: '#ffffff',
-                      }}
-                    >
-                      {c}
-                    </Box>
-                  ))}
-                </Box>
-              </Stack>
-            </Box>
-
-            {/* Front Phone (Ad Details Screen) */}
+            />
             <Box
+              component="img"
+              src="/imgs/Phone (2).png"
+              alt="شاشة تفاصيل الإعلان"
               sx={{
                 position: 'relative',
                 zIndex: 2,
-                width: { xs: 215, sm: 250 },
-                borderRadius: '34px',
-                border: '6px solid #0f172a',
-                bgcolor: '#ffffff',
-                overflow: 'hidden',
-                boxShadow: '0px 28px 56px rgba(15, 23, 41, 0.22)',
-                transform: 'translateX(-28px) translateY(20px)',
+                width: { xs: 195, sm: 250 },
+                height: 'auto',
+                transform: 'translateX(-24px) translateY(20px)',
+                filter: 'drop-shadow(0px 28px 56px rgba(15, 23, 41, 0.22))',
               }}
-            >
-              <Box
-                sx={{
-                  height: 150,
-                  background: 'linear-gradient(135deg, #1e293b 0%, #334155 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#ffffff',
-                }}
-              >
-                <Icon icon="solar:car-bold-duotone" width={56} height={56} />
-              </Box>
-              <Stack spacing={1} sx={{ p: 2 }}>
-                <Typography sx={{ fontSize: '12px', fontWeight: 700, color: '#1e293b' }}>
-                  تفاصيل الإعلان
-                </Typography>
-                <Typography sx={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>
-                  لاندكروزر VXR موديل 2023 - فل كامل وكالة
-                </Typography>
-                <Typography sx={{ fontSize: '16px', fontWeight: 700, color: '#2563eb' }}>
-                  325,000 د.ك
-                </Typography>
-                <Typography sx={{ fontSize: '10px', color: '#64748b', lineHeight: 1.5 }}>
-                  لاندكروزر 2023 بحالة الوكالة، الموتر محمي وتحت ضمان الوكيل مع كامل المواصفات.
-                </Typography>
-              </Stack>
-            </Box>
+            />
           </Box>
         </Stack>
       </Container>

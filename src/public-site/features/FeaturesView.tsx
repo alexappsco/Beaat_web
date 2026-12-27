@@ -2,91 +2,52 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Box, Button, Container, Slider, Stack, Typography } from '@mui/material';
+import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
 import PublicFooter from '../components/PublicFooter';
 import FeaturesHeroSection from './FeaturesHeroSection';
 import FeatureShowcaseRow, { FeatureShowcaseItem } from './FeatureShowcaseRow';
 
-function SearchFilterVisual() {
+function PhoneImageVisual({ src, alt }: { src: string; alt: string }) {
   return (
     <Box
+      component="img"
+      src={src}
+      alt={alt}
       sx={{
-        width: 260,
-        borderRadius: '32px',
-        border: '6px solid #0f172a',
-        bgcolor: '#ffffff',
-        p: 2,
-        boxShadow: '0px 24px 48px rgba(15, 23, 41, 0.16)',
+        width: { xs: 220, sm: 260 },
+        height: 'auto',
+        display: 'block',
+        filter: 'drop-shadow(0px 24px 48px rgba(15, 23, 41, 0.16))',
       }}
-    >
-      <Stack spacing={1.5}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between">
-          <Typography sx={{ fontSize: '13px', fontWeight: 700, color: '#1e293b' }}>
-            البحث المتقدم
-          </Typography>
-          <Typography sx={{ fontSize: '11px', fontWeight: 600, color: '#ef4444' }}>
-            مسح الكل
-          </Typography>
-        </Stack>
+    />
+  );
+}
 
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 1,
-            borderRadius: '10px',
-            bgcolor: '#f1f5f9',
-            px: 1.5,
-            py: 1,
-            fontSize: '11px',
-            color: '#64748b',
-          }}
-        >
-          <Icon icon="solar:magnifer-linear" width={14} height={14} />
-          <span>ما الذي تبحث عنه؟</span>
-        </Box>
-
-        <Box sx={{ borderRadius: '12px', bgcolor: '#eff6ff', p: 1.25 }}>
-          <Typography sx={{ fontSize: '11px', fontWeight: 700, color: '#1e293b' }}>
-            البحث عبر الخريطة
-          </Typography>
-          <Typography sx={{ fontSize: '10px', color: '#64748b' }}>
-            تصفح الإعلانات في منطقتك الجغرافية
-          </Typography>
-        </Box>
-
-        <Typography sx={{ fontSize: '11px', fontWeight: 700, color: '#1e293b' }}>
-          الفئة والنوع
-        </Typography>
-
-        <Box sx={{ borderRadius: '10px', border: '1px solid #e2e8f0', px: 1.25, py: 0.75 }}>
-          <Typography sx={{ fontSize: '10px', color: '#64748b' }}>الفئة الرئيسية</Typography>
-          <Typography sx={{ fontSize: '12px', fontWeight: 600, color: '#1e293b' }}>
-            سيارات
-          </Typography>
-        </Box>
-
-        <Box sx={{ borderRadius: '10px', border: '1px solid #e2e8f0', px: 1.25, py: 0.75 }}>
-          <Typography sx={{ fontSize: '10px', color: '#64748b' }}>الفئة الفرعية</Typography>
-          <Typography sx={{ fontSize: '12px', fontWeight: 600, color: '#1e293b' }}>
-            سيارات الدفع الرباعي
-          </Typography>
-        </Box>
-
-        <Box>
-          <Stack direction="row" justifyContent="space-between" sx={{ fontSize: '10px', mb: 0.5 }}>
-            <Typography sx={{ fontSize: '10px', fontWeight: 600, color: '#1e293b' }}>
-              نطاق السعر (د.ك)
-            </Typography>
-            <Typography sx={{ fontSize: '10px', fontWeight: 600, color: '#2563eb' }}>
-              1,000 - 50,000
-            </Typography>
-          </Stack>
-          <Slider size="small" defaultValue={55} sx={{ color: '#2563eb', py: 0.5 }} />
-        </Box>
-      </Stack>
-    </Box>
+function WalletRewardsVisual() {
+  return (
+    <Stack direction="row" spacing={1.5} alignItems="center" justifyContent="center">
+      <Box
+        component="img"
+        src="/imgs/Phone (6).png"
+        alt="المحفظة"
+        sx={{
+          width: { xs: 145, sm: 195 },
+          height: 'auto',
+          filter: 'drop-shadow(0px 20px 40px rgba(15, 23, 41, 0.14))',
+        }}
+      />
+      <Box
+        component="img"
+        src="/imgs/Phone (7).png"
+        alt="مركز المكافآت"
+        sx={{
+          width: { xs: 145, sm: 195 },
+          height: 'auto',
+          filter: 'drop-shadow(0px 20px 40px rgba(15, 23, 41, 0.14))',
+        }}
+      />
+    </Stack>
   );
 }
 
@@ -272,156 +233,6 @@ function ChatVisual() {
   );
 }
 
-function WalletRewardsVisual() {
-  return (
-    <Stack direction="row" spacing={1.5} alignItems="center" justifyContent="center">
-      {/* Wallet Phone */}
-      <Box
-        sx={{
-          width: { xs: 145, sm: 185 },
-          borderRadius: '28px',
-          border: '5px solid #0f172a',
-          bgcolor: '#ffffff',
-          p: 1.5,
-          boxShadow: '0px 20px 40px rgba(15, 23, 41, 0.14)',
-        }}
-      >
-        <Stack spacing={1.25}>
-          <Typography sx={{ fontSize: '11px', fontWeight: 700, color: '#1e293b', textAlign: 'center' }}>
-            المحفظة
-          </Typography>
-          <Box
-            sx={{
-              borderRadius: '14px',
-              p: 1.5,
-              color: '#ffffff',
-              background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-            }}
-          >
-            <Typography sx={{ fontSize: '9px', color: '#dbeafe' }}>إجمالي الرصيد</Typography>
-            <Typography sx={{ fontSize: '18px', fontWeight: 700 }}>103.500 د.ك</Typography>
-          </Box>
-          <Typography sx={{ fontSize: '10px', fontWeight: 600, color: '#1e293b' }}>
-            شراء رصيد
-          </Typography>
-          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0.5 }}>
-            {['82', '41', '21'].map((amt) => (
-              <Box
-                key={amt}
-                sx={{
-                  borderRadius: '8px',
-                  border: '1px solid #e2e8f0',
-                  py: 0.5,
-                  textAlign: 'center',
-                  fontSize: '10px',
-                  fontWeight: 600,
-                  color: '#1e293b',
-                }}
-              >
-                {amt} د.ك
-              </Box>
-            ))}
-          </Box>
-        </Stack>
-      </Box>
-
-      {/* Rewards Phone */}
-      <Box
-        sx={{
-          width: { xs: 145, sm: 185 },
-          borderRadius: '28px',
-          border: '5px solid #0f172a',
-          bgcolor: '#ffffff',
-          p: 1.5,
-          boxShadow: '0px 20px 40px rgba(15, 23, 41, 0.14)',
-        }}
-      >
-        <Stack spacing={1.25}>
-          <Typography sx={{ fontSize: '11px', fontWeight: 700, color: '#1e293b', textAlign: 'center' }}>
-            مركز المكافآت
-          </Typography>
-          <Box
-            sx={{
-              borderRadius: '14px',
-              p: 1.5,
-              color: '#ffffff',
-              background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-            }}
-          >
-            <Typography sx={{ fontSize: '9px', color: '#dbeafe' }}>نقاطك الحالية</Typography>
-            <Typography sx={{ fontSize: '18px', fontWeight: 700 }}>2,450 نقطة</Typography>
-          </Box>
-          <Box
-            sx={{
-              borderRadius: '12px',
-              bgcolor: '#0f172a',
-              p: 1.25,
-              color: '#ffffff',
-            }}
-          >
-            <Typography sx={{ fontSize: '10px', fontWeight: 700, color: '#fbbf24' }}>
-              عطلة نهاية الأسبوع:
-            </Typography>
-            <Typography sx={{ fontSize: '9px', color: '#cbd5e1' }}>
-              نقاط مضاعفة!
-            </Typography>
-          </Box>
-        </Stack>
-      </Box>
-    </Stack>
-  );
-}
-
-function VerificationVisual() {
-  return (
-    <Box
-      sx={{
-        width: 250,
-        borderRadius: '32px',
-        border: '6px solid #0f172a',
-        bgcolor: '#ffffff',
-        p: 2,
-        boxShadow: '0px 24px 48px rgba(15, 23, 41, 0.16)',
-      }}
-    >
-      <Stack spacing={1.5}>
-        <Typography sx={{ fontSize: '13px', fontWeight: 700, color: '#1e293b', textAlign: 'center' }}>
-          التحقق والموثوقية
-        </Typography>
-        <Typography sx={{ fontSize: '10px', color: '#64748b', textAlign: 'center' }}>
-          أكمل خطوات التحقق لزيادة موثوقية حسابك
-        </Typography>
-        <Box sx={{ borderRadius: '14px', border: '1px solid #e2e8f0', p: 1.5 }}>
-          <Typography sx={{ fontSize: '12px', fontWeight: 700, color: '#1e293b' }}>
-            التحقق من الهوية
-          </Typography>
-          <Typography sx={{ fontSize: '10px', color: '#64748b', mt: 0.25 }}>
-            خطوة أساسية لتوثيق ملكية الحساب
-          </Typography>
-        </Box>
-        <Stack spacing={0.75} sx={{ fontSize: '10px', color: '#475569' }}>
-          <Typography sx={{ fontSize: '10px' }}>• شارة موثق تظهر بجانب اسمك</Typography>
-          <Typography sx={{ fontSize: '10px' }}>• ثقة أكبر من المشترين والبائعين</Typography>
-          <Typography sx={{ fontSize: '10px' }}>• مزايا إضافية في لوحة التحكم</Typography>
-        </Stack>
-        <Box
-          sx={{
-            borderRadius: '12px',
-            bgcolor: '#2563eb',
-            py: 1,
-            textAlign: 'center',
-            fontSize: '12px',
-            fontWeight: 600,
-            color: '#ffffff',
-          }}
-        >
-          ابدأ التحقق
-        </Box>
-      </Stack>
-    </Box>
-  );
-}
-
 const FEATURES_LIST: FeatureShowcaseItem[] = [
   {
     id: 'search',
@@ -435,7 +246,7 @@ const FEATURES_LIST: FeatureShowcaseItem[] = [
       'متابعة المعلنين المفضلين',
     ],
     icon: 'solar:magnifer-linear',
-    visual: <SearchFilterVisual />,
+    visual: <PhoneImageVisual src="/imgs/Phone (4).png" alt="بحث وفلترة دقيقة" />,
     reverse: false,
     bgGray: false,
   },
@@ -467,7 +278,7 @@ const FEATURES_LIST: FeatureShowcaseItem[] = [
       'إشعار الباحثين المطابقين والاتصال داخل التطبيق',
     ],
     icon: 'solar:crown-linear',
-    visual: <SuperAdsPhoneVisual />,
+    visual: <PhoneImageVisual src="/imgs/Phone (5).png" alt="إعلانات سوبر" />,
     reverse: false,
     bgGray: false,
   },
@@ -514,7 +325,7 @@ const FEATURES_LIST: FeatureShowcaseItem[] = [
       'تنزيل بياناتك أو حذف حسابك',
     ],
     icon: 'solar:shield-check-linear',
-    visual: <VerificationVisual />,
+    visual: <PhoneImageVisual src="/imgs/Phone (8).png" alt="توثيق وخصوصية" />,
     reverse: true,
     bgGray: true,
   },

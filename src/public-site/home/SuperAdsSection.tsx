@@ -13,8 +13,7 @@ const SUPER_ADS = [
     price: '18,750 د.ك',
     location: 'حولي',
     time: 'منذ ساعتين',
-    image:
-      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80',
+    image: '/imgs/cbca29e99e9ebdfc3c472e47c0e086402480ce2f.png',
   },
   {
     id: '2',
@@ -22,8 +21,7 @@ const SUPER_ADS = [
     price: '64,000 د.ك',
     location: 'الجهراء',
     time: 'منذ 5 ساعات',
-    image:
-      'https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=600&q=80',
+    image: '/imgs/da3baccbef8d20df676fe55c109120a9456801e8.png',
   },
   {
     id: '3',
@@ -31,8 +29,7 @@ const SUPER_ADS = [
     price: '34,000 د.ك',
     location: 'السالمية',
     time: 'منذ يوم',
-    image:
-      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=600&q=80',
+    image: '/imgs/ed7f9141404922766b1cd0d459e7b426ec12c4d2.png',
   },
   {
     id: '4',
@@ -40,8 +37,7 @@ const SUPER_ADS = [
     price: '135,000 د.ك',
     location: 'السالمية',
     time: 'منذ يومين',
-    image:
-      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80',
+    image: '/imgs/194352ffeffc522cc57a294f8c2b6007fc9a15a4.png',
   },
 ];
 
