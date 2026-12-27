@@ -3,6 +3,7 @@
 import React from 'react';
 import { Box, Container, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
+import { MotionHeading, MotionImage } from '../components/MotionPrimitives';
 
 export interface FeatureShowcaseItem {
   id: string;
@@ -78,17 +79,19 @@ export default function FeatureShowcaseRow({
               {badge}
             </Box>
 
-            <Typography
-              variant="h2"
-              sx={{
-                fontSize: { xs: '26px', sm: '32px' },
-                fontWeight: 700,
-                lineHeight: { xs: '38px', sm: '44px' },
-                color: '#1e293b',
-              }}
-            >
-              {title}
-            </Typography>
+            <MotionHeading>
+              <Typography
+                variant="h2"
+                sx={{
+                  fontSize: { xs: '26px', sm: '32px' },
+                  fontWeight: 700,
+                  lineHeight: { xs: '38px', sm: '44px' },
+                  color: '#1e293b',
+                }}
+              >
+                {title}
+              </Typography>
+            </MotionHeading>
 
             <Typography sx={{ fontSize: '16px', lineHeight: '28px', color: '#64748b' }}>
               {description}
@@ -112,18 +115,22 @@ export default function FeatureShowcaseRow({
           </Stack>
 
           {/* Visual Container */}
-          <Box
-            sx={{
-              width: '100%',
-              maxWidth: 500,
-              borderRadius: '28px',
-              bgcolor: '#eff6ff',
-              p: { xs: 3, sm: 4 },
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
+          <MotionImage
+            direction={reverse ? 'right' : 'left'}
+            delay={0.12}
+            style={{ width: '100%', maxWidth: 500 }}
           >
+            <Box
+              sx={{
+                width: '100%',
+                borderRadius: '28px',
+                bgcolor: '#eff6ff',
+                p: { xs: 3, sm: 4 },
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
             {visual ?? (
               <Box
                 sx={{
@@ -161,6 +168,7 @@ export default function FeatureShowcaseRow({
               </Box>
             )}
           </Box>
+          </MotionImage>
         </Stack>
       </Container>
     </Box>

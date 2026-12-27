@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Box, Button, Container, InputBase, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
+import { MotionImage, MotionTypewriter } from '../components/MotionPrimitives';
 
 const POPULAR_SEARCHES = ['سيارات', 'عقارات', 'إلكترونيات', 'وظائف'];
 
@@ -63,12 +64,15 @@ export default function HeroSection() {
                 fontWeight: 700,
                 lineHeight: { xs: '46px', sm: '62px' },
                 color: '#1e293b',
+                minHeight: { xs: 92, sm: 124 },
               }}
             >
-              بع واشترِ كل شيء{' '}
-              <Box component="span" sx={{ color: '#2563eb', display: 'block' }}>
-                في مكان واحد
-              </Box>
+              <MotionTypewriter
+                lines={[
+                  { text: 'بع واشترِ كل شيء' },
+                  { text: 'في مكان واحد', color: '#2563eb' },
+                ]}
+              />
             </Typography>
 
             <Typography
@@ -236,32 +240,36 @@ export default function HeroSection() {
                 filter: 'blur(60px)',
               }}
             />
-            <Box
-              component="img"
-              src="/imgs/Phone (1).png"
-              alt="شاشة الرئيسية لتطبيق بيعات"
-              sx={{
-                position: 'relative',
-                zIndex: 1,
-                width: { xs: 190, sm: 245 },
-                height: 'auto',
-                transform: 'translateX(28px) translateY(-16px)',
-                filter: 'drop-shadow(0px 24px 48px rgba(15, 23, 41, 0.16))',
-              }}
-            />
-            <Box
-              component="img"
-              src="/imgs/Phone (2).png"
-              alt="شاشة تفاصيل الإعلان"
-              sx={{
-                position: 'relative',
-                zIndex: 2,
-                width: { xs: 195, sm: 250 },
-                height: 'auto',
-                transform: 'translateX(-24px) translateY(20px)',
-                filter: 'drop-shadow(0px 28px 56px rgba(15, 23, 41, 0.22))',
-              }}
-            />
+            <MotionImage immediate delay={0.12} direction="up">
+              <Box
+                component="img"
+                src="/imgs/Phone (1).png"
+                alt="شاشة الرئيسية لتطبيق بيعات"
+                sx={{
+                  position: 'relative',
+                  zIndex: 1,
+                  width: { xs: 190, sm: 245 },
+                  height: 'auto',
+                  transform: 'translateX(28px) translateY(-16px)',
+                  filter: 'drop-shadow(0px 24px 48px rgba(15, 23, 41, 0.16))',
+                }}
+              />
+            </MotionImage>
+            <MotionImage immediate delay={0.24} direction="up">
+              <Box
+                component="img"
+                src="/imgs/Phone (2).png"
+                alt="شاشة تفاصيل الإعلان"
+                sx={{
+                  position: 'relative',
+                  zIndex: 2,
+                  width: { xs: 195, sm: 250 },
+                  height: 'auto',
+                  transform: 'translateX(-24px) translateY(20px)',
+                  filter: 'drop-shadow(0px 28px 56px rgba(15, 23, 41, 0.22))',
+                }}
+              />
+            </MotionImage>
           </Box>
         </Stack>
       </Container>
