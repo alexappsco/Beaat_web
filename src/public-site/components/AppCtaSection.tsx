@@ -3,6 +3,7 @@
 import React from 'react';
 import { Box, Container, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
+import { MotionHeading, MotionImage } from './MotionPrimitives';
 
 export default function AppCtaSection() {
   return (
@@ -28,16 +29,18 @@ export default function AppCtaSection() {
           >
             {/* Right Side: Text & Store Buttons */}
             <Box sx={{ maxWidth: 540, pb: { xs: 2, lg: 6 }, width: '100%' }}>
-              <Typography
-                variant="h2"
-                sx={{
-                  fontSize: { xs: '28px', sm: '36px' },
-                  fontWeight: 700,
-                  lineHeight: { xs: '40px', sm: '50px' },
-                }}
-              >
-                حمّل تطبيق بيعات
-              </Typography>
+              <MotionHeading>
+                <Typography
+                  variant="h2"
+                  sx={{
+                    fontSize: { xs: '28px', sm: '36px' },
+                    fontWeight: 700,
+                    lineHeight: { xs: '40px', sm: '50px' },
+                  }}
+                >
+                  حمّل تطبيق بيعات
+                </Typography>
+              </MotionHeading>
 
               <Typography
                 sx={{
@@ -108,17 +111,19 @@ export default function AppCtaSection() {
             </Box>
 
             {/* Left Side: Phone Mockup Peeking Up */}
-            <Box
-              component="img"
-              src="/imgs/Phone (3).png"
-              alt="تطبيق بيعات - مركز المكافآت"
-              sx={{
-                width: { xs: 240, sm: 290 },
-                height: 'auto',
-                display: 'block',
-                filter: 'drop-shadow(0px -10px 40px rgba(0, 0, 0, 0.35))',
-              }}
-            />
+            <MotionImage direction="up" delay={0.15}>
+              <Box
+                component="img"
+                src="/imgs/Phone (3).png"
+                alt="تطبيق بيعات - مركز المكافآت"
+                sx={{
+                  width: { xs: 240, sm: 290 },
+                  height: 'auto',
+                  display: 'block',
+                  filter: 'drop-shadow(0px -10px 40px rgba(0, 0, 0, 0.35))',
+                }}
+              />
+            </MotionImage>
           </Stack>
         </Box>
       </Container>

@@ -4,6 +4,7 @@ import React from 'react';
 import { Box, Container, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
 import SectionTitle from '../components/SectionTitle';
+import { MotionCard } from '../components/MotionPrimitives';
 
 const STEPS = [
   {
@@ -46,50 +47,52 @@ export default function HowItWorksSection() {
               gap: 3,
             }}
           >
-            {STEPS.map((step) => (
-              <Box
-                key={step.number}
-                sx={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 1.75,
-                  borderRadius: '24px',
-                  border: '1px solid #e8eef5',
-                  bgcolor: '#ffffff',
-                  p: 3.5,
-                  boxShadow: '0px 4px 8px rgba(15, 23, 41, 0.06)',
-                }}
-              >
-                <Stack direction="row" alignItems="center" justifyContent="space-between">
-                  <Box
-                    sx={{
-                      width: 56,
-                      height: 56,
-                      borderRadius: '16px',
-                      bgcolor: '#eff6ff',
-                      color: '#2563eb',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <Icon icon={step.icon} width={28} height={28} />
-                  </Box>
-                  <Typography
-                    sx={{ fontSize: '44px', fontWeight: 700, lineHeight: '52px', color: '#dbe7ff' }}
-                  >
-                    {step.number}
+            {STEPS.map((step, idx) => (
+              <MotionCard key={step.number} index={idx} staggerStep={0.25} style={{ height: '100%' }}>
+                <Box
+                  sx={{
+                    height: '100%',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 1.75,
+                    borderRadius: '24px',
+                    border: '1px solid #e8eef5',
+                    bgcolor: '#ffffff',
+                    p: 3.5,
+                    boxShadow: '0px 4px 8px rgba(15, 23, 41, 0.06)',
+                  }}
+                >
+                  <Stack direction="row" alignItems="center" justifyContent="space-between">
+                    <Box
+                      sx={{
+                        width: 56,
+                        height: 56,
+                        borderRadius: '16px',
+                        bgcolor: '#eff6ff',
+                        color: '#2563eb',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Icon icon={step.icon} width={28} height={28} />
+                    </Box>
+                    <Typography
+                      sx={{ fontSize: '44px', fontWeight: 700, lineHeight: '52px', color: '#dbe7ff' }}
+                    >
+                      {step.number}
+                    </Typography>
+                  </Stack>
+
+                  <Typography sx={{ fontSize: '22px', fontWeight: 600, lineHeight: '32px', color: '#1e293b' }}>
+                    {step.title}
                   </Typography>
-                </Stack>
 
-                <Typography sx={{ fontSize: '22px', fontWeight: 600, lineHeight: '32px', color: '#1e293b' }}>
-                  {step.title}
-                </Typography>
-
-                <Typography sx={{ fontSize: '15px', lineHeight: '26px', color: '#64748b' }}>
-                  {step.description}
-                </Typography>
-              </Box>
+                  <Typography sx={{ fontSize: '15px', lineHeight: '26px', color: '#64748b' }}>
+                    {step.description}
+                  </Typography>
+                </Box>
+              </MotionCard>
             ))}
           </Box>
         </Stack>

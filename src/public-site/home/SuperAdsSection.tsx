@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Box, Container, IconButton, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
 import SectionTitle from '../components/SectionTitle';
+import { MotionCard } from '../components/MotionPrimitives';
 
 const SUPER_ADS = [
   {
@@ -72,28 +73,28 @@ export default function SuperAdsSection() {
               gap: 2.5,
             }}
           >
-            {SUPER_ADS.map((ad) => {
+            {SUPER_ADS.map((ad, idx) => {
               const isFav = !!favorites[ad.id];
               return (
-                <Box
-                  key={ad.id}
-                  component={Link}
-                  href={`/ads/${ad.id}`}
-                  sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    overflow: 'hidden',
-                    borderRadius: '20px',
-                    border: '1px solid #e8eef5',
-                    bgcolor: '#ffffff',
-                    boxShadow: '0px 4px 12px rgba(15, 23, 41, 0.04)',
-                    transition: 'transform 0.2s, box-shadow 0.2s',
-                    '&:hover': {
-                      transform: 'translateY(-4px)',
-                      boxShadow: '0px 12px 24px rgba(15, 23, 41, 0.08)',
-                    },
-                  }}
-                >
+                <MotionCard key={ad.id} index={idx} style={{ height: '100%' }}>
+                  <Box
+                    component={Link}
+                    href={`/ads/${ad.id}`}
+                    sx={{
+                      height: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      overflow: 'hidden',
+                      borderRadius: '20px',
+                      border: '1px solid #e8eef5',
+                      bgcolor: '#ffffff',
+                      boxShadow: '0px 4px 12px rgba(15, 23, 41, 0.04)',
+                      transition: 'box-shadow 0.2s',
+                      '&:hover': {
+                        boxShadow: '0px 12px 24px rgba(15, 23, 41, 0.08)',
+                      },
+                    }}
+                  >
                   {/* Image */}
                   <Box
                     sx={{
@@ -189,6 +190,7 @@ export default function SuperAdsSection() {
                     </Stack>
                   </Stack>
                 </Box>
+                </MotionCard>
               );
             })}
           </Box>

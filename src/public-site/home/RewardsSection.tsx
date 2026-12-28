@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
+import { MotionCard, MotionHeading } from '../components/MotionPrimitives';
 
 const LEVELS = [
   { name: 'برونزي', range: '0 – 1,000', active: false },
@@ -47,16 +48,18 @@ export default function RewardsSection() {
                 النقاط والمكافآت
               </Box>
 
-              <Typography
-                variant="h2"
-                sx={{
-                  fontSize: { xs: '28px', sm: '36px' },
-                  fontWeight: 700,
-                  lineHeight: { xs: '40px', sm: '50px' },
-                }}
-              >
-                اكسب نقاطاً مع كل نشاط، واستبدلها بمزايا حقيقية
-              </Typography>
+              <MotionHeading>
+                <Typography
+                  variant="h2"
+                  sx={{
+                    fontSize: { xs: '28px', sm: '36px' },
+                    fontWeight: 700,
+                    lineHeight: { xs: '40px', sm: '50px' },
+                  }}
+                >
+                  اكسب نقاطاً مع كل نشاط، واستبدلها بمزايا حقيقية
+                </Typography>
+              </MotionHeading>
 
               <Typography sx={{ fontSize: { xs: '15px', sm: '16px' }, lineHeight: '28px', color: '#dbeafe' }}>
                 سجّل دخولك يومياً، انشر إعلاناتك، وادعُ أصدقاءك للحصول على نقاط تستبدلها بإعلانات سوبر وخدمات داخل التطبيق.
@@ -104,19 +107,19 @@ export default function RewardsSection() {
             </Stack>
 
             {/* Level Card */}
-            <Box
-              sx={{
-                width: '100%',
-                maxWidth: 420,
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 2.25,
-                borderRadius: '24px',
-                bgcolor: '#ffffff',
-                p: 3,
-                boxShadow: '0px 30px 25px rgba(15, 23, 41, 0.28)',
-              }}
-            >
+            <MotionCard index={1} style={{ width: '100%', maxWidth: 420 }}>
+              <Box
+                sx={{
+                  width: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 2.25,
+                  borderRadius: '24px',
+                  bgcolor: '#ffffff',
+                  p: 3,
+                  boxShadow: '0px 30px 25px rgba(15, 23, 41, 0.28)',
+                }}
+              >
               <Stack direction="row" alignItems="center" justifyContent="space-between">
                 <Typography sx={{ fontSize: '14px', color: '#64748b' }}>
                   نقاطك الحالية
@@ -181,6 +184,7 @@ export default function RewardsSection() {
                 ))}
               </Box>
             </Box>
+            </MotionCard>
           </Stack>
         </Box>
       </Container>

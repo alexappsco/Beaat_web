@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
 import PublicFooter from '../components/PublicFooter';
+import { MotionHeading } from '../components/MotionPrimitives';
 import FeaturesHeroSection from './FeaturesHeroSection';
 import FeatureShowcaseRow, { FeatureShowcaseItem } from './FeatureShowcaseRow';
 
@@ -343,9 +344,11 @@ export default function FeaturesView() {
         <Box component="section" sx={{ width: '100%', bgcolor: '#2563eb', py: 7, color: '#ffffff' }}>
           <Container maxWidth="md">
             <Stack spacing={2.5} alignItems="center" textAlign="center">
-              <Typography sx={{ fontSize: { xs: '28px', sm: '36px' }, fontWeight: 700 }}>
-                جاهز تبدأ؟
-              </Typography>
+              <MotionHeading>
+                <Typography sx={{ fontSize: { xs: '28px', sm: '36px' }, fontWeight: 700 }}>
+                  جاهز تبدأ؟
+                </Typography>
+              </MotionHeading>
               <Button
                 component={Link}
                 href="/auth/register"
