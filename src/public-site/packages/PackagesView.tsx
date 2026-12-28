@@ -21,34 +21,27 @@ const COMPARE_ROWS: { feature: string; normal: boolean; superAd: boolean | strin
 ];
 
 const PAYMENT_METHODS = [
-  { title: 'كي نت (KNET)', subtitle: 'دفع فوري وآمن', icon: 'solar:card-bold-duotone' },
-  { title: 'فيزا وماستركارد', subtitle: 'بطاقات الائتمان', icon: 'solar:card-2-bold-duotone' },
-  { title: 'Apple Pay', subtitle: 'دفع سريع بلمسة', icon: 'ic:baseline-apple' },
-  { title: 'محفظة بيعات', subtitle: 'استخدم رصيدك مباشرة', icon: 'solar:wallet-bold-duotone' },
-  { title: 'نقاط المكافآت', subtitle: 'استبدل نقاطك بإعلانات', icon: 'solar:star-bold-duotone' },
-  { title: 'أكواد الخصم', subtitle: 'خصومات فورية عند الدفع', icon: 'solar:ticket-sale-bold-duotone' },
+  { title: 'بطاقة بنكية', icon: 'solar:card-linear' },
+  { title: 'Apple Pay', icon: 'solar:smartphone-linear' },
+  { title: 'رصيد المحفظة', icon: 'solar:wallet-linear' },
+  { title: 'كود خصم', icon: 'solar:sale-linear' },
 ];
 
 const PACKAGES_FAQ: FaqItemData[] = [
   {
-    question: 'هل الإعلان الأول مجاني فعلاً؟',
+    question: 'متى يكون الإعلان العادي مجانياً؟',
     answer:
-      'نعم، في جميع الأقسام (عدا السيارات والعقارات) تحصل على إعلان عادي مجاني كل شهر لمدة 30 يوماً.',
+      'في بقية الأقسام أول إعلان عادي مجاني شهرياً. أما السيارات والعقارات فالإعلان العادي مدفوع من أول إعلان.',
   },
   {
-    question: 'هل يمكنني ترقية إعلاني العادي إلى سوبر لاحقاً؟',
+    question: 'هل أستطيع ترقية إعلاني لاحقاً؟',
     answer:
-      'بالتأكيد! يمكنك ترقية أي إعلان من لوحة التحكم بضغطة واحدة ودفع الفرق أو استخدام نقاطك.',
+      'نعم، يمكنك ترقية أي إعلان عادي إلى إعلان سوبر في أي وقت من لوحة التحكم.',
   },
   {
-    question: 'ماذا يحدث بعد انتهاء مدة الـ 30 يوماً؟',
+    question: 'كيف يعمل كود الخصم؟',
     answer:
-      'يتم أرشفة الإعلان تلقائياً ويمكنك تجديده أو إعادة نشره في أي وقت من حسابك.',
-  },
-  {
-    question: 'هل أسترد المبلغ إذا بعت المنتج قبل انتهاء المدة؟',
-    answer:
-      'رسوم الترقية تُحتسب لتفعيل الظهور المميز فور النشر، ويمكنك إغلاق الإعلان في أي وقت عند إتمام البيع.',
+      'أدخل كود الخصم عند صفحة الدفع ليتم تطبيق الخصم مباشرة على قيمة الباقة.',
   },
 ];
 
@@ -181,35 +174,36 @@ export default function PackagesView() {
             <Stack spacing={4}>
               <SectionTitle
                 title="ادفع بالطريقة التي تناسبك"
-                subtitle="خيارات دفع متعددة وآمنة بالكامل"
+                subtitle="دفع آمن، وكود خصم عند الدفع"
               />
 
               <Box
                 sx={{
                   display: 'grid',
-                  gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' },
+                  gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' },
                   gap: 2.5,
                 }}
               >
                 {PAYMENT_METHODS.map((pm, idx) => (
                   <MotionCard key={pm.title} index={idx} style={{ height: '100%' }}>
                     <Stack
-                      direction="row"
+                      spacing={1.5}
                       alignItems="center"
-                      spacing={2}
+                      justifyContent="center"
                       sx={{
                         height: '100%',
                         borderRadius: '20px',
                         border: '1px solid #e8eef5',
                         bgcolor: '#ffffff',
-                        p: 2.5,
+                        py: 3.5,
+                        px: 2.5,
+                        textAlign: 'center',
                       }}
                     >
                       <Box
                         sx={{
                           width: 48,
                           height: 48,
-                          flexShrink: 0,
                           borderRadius: '14px',
                           bgcolor: '#eff6ff',
                           color: '#2563eb',
@@ -220,14 +214,9 @@ export default function PackagesView() {
                       >
                         <Icon icon={pm.icon} width={24} height={24} />
                       </Box>
-                      <Box>
-                        <Typography sx={{ fontSize: '16px', fontWeight: 700, color: '#1e293b' }}>
-                          {pm.title}
-                        </Typography>
-                        <Typography sx={{ fontSize: '13px', color: '#64748b' }}>
-                          {pm.subtitle}
-                        </Typography>
-                      </Box>
+                      <Typography sx={{ fontSize: '16px', fontWeight: 700, color: '#1e293b' }}>
+                        {pm.title}
+                      </Typography>
                     </Stack>
                   </MotionCard>
                 ))}
@@ -239,7 +228,7 @@ export default function PackagesView() {
         {/* FAQ */}
         <FaqSection
           title="أسئلة عن الباقات"
-          subtitle="كل ما تحتاج معرفته حول الأسعار والترقية"
+          subtitle="أجوبة سريعة"
           items={PACKAGES_FAQ}
         />
       </Box>
