@@ -211,56 +211,75 @@ export default function HelpView() {
         {/* Contact Support */}
         <Box component="section" sx={{ width: '100%', bgcolor: '#ffffff', py: 8 }}>
           <Container maxWidth="lg">
-            <MotionCard hoverLift={false}>
+            <Stack spacing={4}>
+              <SectionTitle
+                title="لم تجد إجابتك؟"
+                subtitle="فريق الدعم جاهز لمساعدتك"
+              />
+
               <Box
                 sx={{
-                  borderRadius: '28px',
-                  bgcolor: '#0f172a',
-                  px: { xs: 3, sm: 6 },
-                  py: 6,
-                  color: '#ffffff',
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+                  gap: 2.5,
                 }}
               >
-                <Stack
-                  direction={{ xs: 'column', md: 'row' }}
-                  alignItems={{ xs: 'flex-start', md: 'center' }}
-                  justifyContent="space-between"
-                  spacing={4}
-                >
-                  <Box sx={{ maxWidth: 520 }}>
-                    <MotionHeading>
-                      <Typography sx={{ fontSize: { xs: '26px', sm: '32px' }, fontWeight: 700 }}>
-                        لم تجد إجابتك؟
-                      </Typography>
-                    </MotionHeading>
-                    <Typography sx={{ mt: 1, fontSize: '15px', color: '#94a3b8', lineHeight: '26px' }}>
-                      فريق الدعم الفني جاهز لمساعدتك على مدار الساعة عبر البريد الإلكتروني أو المحادثة المباشرة.
-                    </Typography>
-                  </Box>
-
-                  <Stack direction="row" flexWrap="wrap" gap={1.5}>
-                    <Button
-                      component="a"
-                      href="mailto:support@beaat.com"
-                      variant="contained"
-                      startIcon={<Icon icon="solar:letter-linear" width={20} height={20} />}
+                {[
+                  {
+                    title: 'مراسلة الدعم',
+                    subtitle: 'أرسل لنا رسالة من داخل حسابك',
+                    icon: 'solar:chat-round-dots-linear',
+                  },
+                  {
+                    title: 'البريد الإلكتروني',
+                    subtitle: 'راسلنا وسنرد في أقرب وقت',
+                    icon: 'solar:letter-linear',
+                  },
+                  {
+                    title: 'تطبيق بيعات',
+                    subtitle: 'الدعم متاح أيضاً من داخل التطبيق',
+                    icon: 'solar:smartphone-linear',
+                  },
+                ].map((item, idx) => (
+                  <MotionCard key={item.title} index={idx} style={{ height: '100%' }}>
+                    <Box
                       sx={{
-                        height: 48,
-                        borderRadius: '14px',
-                        bgcolor: '#2563eb',
-                        px: 3,
-                        fontSize: '15px',
-                        fontWeight: 600,
-                        textTransform: 'none',
-                        '&:hover': { bgcolor: '#1d4ed8' },
+                        height: '100%',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 1.5,
+                        borderRadius: '22px',
+                        border: '1px solid #e8eef5',
+                        bgcolor: '#ffffff',
+                        p: 3.5,
+                        boxShadow: '0px 4px 12px rgba(15, 23, 41, 0.04)',
                       }}
                     >
-                      راسلنا عبر البريد
-                    </Button>
-                  </Stack>
-                </Stack>
+                      <Box
+                        sx={{
+                          width: 48,
+                          height: 48,
+                          borderRadius: '14px',
+                          bgcolor: '#eff6ff',
+                          color: '#2563eb',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <Icon icon={item.icon} width={24} height={24} />
+                      </Box>
+                      <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#1e293b' }}>
+                        {item.title}
+                      </Typography>
+                      <Typography sx={{ fontSize: '14px', color: '#64748b' }}>
+                        {item.subtitle}
+                      </Typography>
+                    </Box>
+                  </MotionCard>
+                ))}
               </Box>
-            </MotionCard>
+            </Stack>
           </Container>
         </Box>
       </Box>
