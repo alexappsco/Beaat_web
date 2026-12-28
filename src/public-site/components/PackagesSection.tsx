@@ -27,24 +27,38 @@ const OPTIONAL_ADDONS = [
 
 interface PackagesSectionProps {
   showActionLink?: boolean;
+  showAddons?: boolean;
+  showTitle?: boolean;
 }
 
-export default function PackagesSection({ showActionLink = true }: PackagesSectionProps) {
+export default function PackagesSection({
+  showActionLink = true,
+  showAddons = true,
+  showTitle = true,
+}: PackagesSectionProps) {
   return (
     <Box component="section" sx={{ width: '100%', bgcolor: '#f8fafc', py: 8 }}>
       <Container maxWidth="lg">
         <Stack spacing={5}>
-          <SectionTitle
-            title="اختر الإعلان المناسب"
-            subtitle="ابدأ بإعلان عادي، وارتقِ إلى سوبر عندما تحتاج لظهور أكبر"
-            actionLabel={showActionLink ? 'تفاصيل الباقات' : undefined}
-            actionHref={showActionLink ? '/packages' : undefined}
-          />
+          {showTitle && (
+            <SectionTitle
+              title="اختر الإعلان المناسب"
+              subtitle="ابدأ بإعلان عادي، وارتقِ إلى سوبر عندما تحتاج لظهور أكبر"
+              actionLabel={showActionLink ? 'تفاصيل الباقات' : undefined}
+              actionHref={showActionLink ? '/packages' : undefined}
+            />
+          )}
 
           <Box
             sx={{
               display: 'grid',
-              gridTemplateColumns: { xs: '1fr', lg: 'repeat(3, 1fr)' },
+              gridTemplateColumns: {
+                xs: '1fr',
+                lg: showAddons ? 'repeat(3, 1fr)' : 'repeat(2, 1fr)',
+              },
+              maxWidth: showAddons ? '100%' : 820,
+              mx: showAddons ? 0 : 'auto',
+              width: '100%',
               gap: 3,
               alignItems: 'stretch',
             }}
@@ -241,7 +255,8 @@ export default function PackagesSection({ showActionLink = true }: PackagesSecti
             </MotionCard>
 
             {/* Card 3: Optional Add-ons */}
-            <MotionCard index={2} style={{ height: '100%' }}>
+            {showAddons && (
+              <MotionCard index={2} style={{ height: '100%' }}>
               <Box
                 sx={{
                   height: '100%',
@@ -302,7 +317,8 @@ export default function PackagesSection({ showActionLink = true }: PackagesSecti
                   ))}
                 </Stack>
               </Box>
-            </MotionCard>
+              </MotionCard>
+            )}
           </Box>
 
           <Typography sx={{ fontSize: '13px', color: '#64748b', textAlign: 'center' }}>
