@@ -10,7 +10,8 @@ import { useTranslations } from 'next-intl';
 
 import { OTP_LENGTH, OTP_RESEND_SECONDS } from 'src/auth/constants';
 import { resendOtp, verifyOtp } from 'src/auth/auth-service';
-import { readPendingAuth, type PendingAuthSession } from 'src/auth/auth-session';
+import { clearPendingAuth, readPendingAuth, type PendingAuthSession } from 'src/auth/auth-session';
+import { useAuth } from 'src/auth/auth-context';
 import type { AuthFlow } from 'src/auth/types';
 import { useRouter } from 'src/i18n/routing';
 import { paths } from 'src/routes/paths';
@@ -29,6 +30,7 @@ function formatTimer(seconds: number) {
 export default function VerifyView() {
   const t = useTranslations('Auth');
   const router = useRouter();
+  const { loginUser } = useAuth();
   const searchParams = useSearchParams();
   const [code, setCode] = useState('');
   const [seconds, setSeconds] = useState(OTP_RESEND_SECONDS);
@@ -65,6 +67,8 @@ export default function VerifyView() {
       return;
     }
 
+    loginUser(pending?.name ? { name: pending.name } : undefined);
+    clearPendingAuth();
     router.push(paths.auth.success);
   };
 

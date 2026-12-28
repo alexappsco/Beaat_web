@@ -12,6 +12,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslations } from 'next-intl';
 
 import { login } from 'src/auth/auth-service';
+import { useAuth } from 'src/auth/auth-context';
 import { createLoginSchema } from 'src/auth/schemas';
 import { Link, useRouter } from 'src/i18n/routing';
 import { paths } from 'src/routes/paths';
@@ -30,6 +31,7 @@ type FormValues = {
 export default function LoginView() {
   const t = useTranslations('Auth');
   const router = useRouter();
+  const { loginUser } = useAuth();
   const [submitting, setSubmitting] = useState(false);
 
   const {
@@ -46,6 +48,7 @@ export default function LoginView() {
     const result = await login(values);
     setSubmitting(false);
     if (result.success) {
+      loginUser();
       router.push(paths.home);
     }
   });

@@ -77,7 +77,7 @@ export default function SuccessView() {
             <Box
               key={item.titleKey}
               component={Link}
-              href={paths.home}
+              href={paths.account.root}
               sx={{
                 display: 'flex',
                 alignItems: 'center',
@@ -113,7 +113,7 @@ export default function SuccessView() {
 
         <Button
           component={Link}
-          href={paths.home}
+          href={paths.account.root}
           variant="contained"
           size="large"
           fullWidth
