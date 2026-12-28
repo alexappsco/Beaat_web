@@ -21,8 +21,9 @@ import { useTranslations } from 'next-intl';
 import Logo from 'src/components/logo';
 import { useAuth } from 'src/auth/auth-context';
 import { paths } from 'src/routes/paths';
-import { Link, usePathname } from 'src/i18n/routing';
 import { colors, layout } from 'src/theme/tokens';
+import { Link, usePathname } from 'src/i18n/routing';
+import LanguageSwitch from 'src/sections/auth/language-switch';
 
 const NAV_ITEMS = [
   { key: 'home', href: paths.home },
@@ -48,9 +49,9 @@ export default function Header() {
 
   const navLinks = (
     <Stack
-      direction={{ xs: 'column', md: 'row' }}
-      spacing={{ xs: 1, md: 2.5 }}
-      alignItems={{ xs: 'stretch', md: 'center' }}
+      direction={{ xs: 'column', lg: 'row' }}
+      spacing={{ xs: 1, lg: 2.5 }}
+      alignItems={{ xs: 'stretch', lg: 'center' }}
     >
       {NAV_ITEMS.map((item) => {
         const active = isActivePath(pathname, item.href);
@@ -66,8 +67,8 @@ export default function Header() {
               fontSize: 14,
               lineHeight: '20px',
               fontWeight: active ? 600 : 500,
-              px: { xs: 1, md: 0 },
-              py: { xs: 1, md: 0 },
+              px: { xs: 1, lg: 0 },
+              py: { xs: 1, lg: 0 },
               borderRadius: 1,
               whiteSpace: 'nowrap',
               '&:hover': { color: colors.primary },
@@ -148,7 +149,7 @@ export default function Header() {
       </IconButton>
       <Button
         component={Link}
-        href={paths.account.ads}
+        href={paths.account.adsNew}
         variant="contained"
         onClick={() => setOpen(false)}
         sx={{ whiteSpace: 'nowrap', borderRadius: '12px', px: 2 }}
@@ -187,18 +188,34 @@ export default function Header() {
         >
           <Stack direction="row" spacing={3} alignItems="center" sx={{ minWidth: 0 }}>
             <Logo />
-            <Box sx={{ display: { xs: 'none', md: 'flex' } }}>{navLinks}</Box>
+            <Box sx={{ display: { xs: 'none', lg: 'flex' } }}>{navLinks}</Box>
           </Stack>
 
-          <Box sx={{ display: { xs: 'none', md: 'flex' }, flexShrink: 0, marginInlineStart: 2 }}>{actions}</Box>
-
-          <IconButton
-            aria-label={t('menu')}
-            onClick={() => setOpen(true)}
-            sx={{ display: { xs: 'inline-flex', md: 'none' }, color: colors.ink }}
+          <Stack
+            direction="row"
+            spacing={1}
+            alignItems="center"
+            sx={{ display: { xs: 'none', lg: 'flex' }, flexShrink: 0, marginInlineStart: 2 }}
           >
-            <MenuIcon />
-          </IconButton>
+            <LanguageSwitch />
+            {actions}
+          </Stack>
+
+          <Stack
+            direction="row"
+            spacing={0.5}
+            alignItems="center"
+            sx={{ display: { xs: 'flex', lg: 'none' } }}
+          >
+            <LanguageSwitch compact />
+            <IconButton
+              aria-label={t('menu')}
+              onClick={() => setOpen(true)}
+              sx={{ color: colors.ink }}
+            >
+              <MenuIcon />
+            </IconButton>
+          </Stack>
         </Stack>
       </Container>
 
@@ -216,6 +233,7 @@ export default function Header() {
             </IconButton>
           </Stack>
           {navLinks}
+          <LanguageSwitch onSwitch={() => setOpen(false)} />
           {actions}
         </Stack>
       </Drawer>

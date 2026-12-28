@@ -1,5 +1,5 @@
-import AccountPlaceholder from 'src/sections/account/account-placeholder';
+import MyAdsView from 'src/sections/account/ads/my-ads-view';
 
 export default function AccountAdsPage() {
-  return <AccountPlaceholder titleKey="ads" />;
+  return <MyAdsView />;
 }
