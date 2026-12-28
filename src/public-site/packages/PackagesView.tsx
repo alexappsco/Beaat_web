@@ -9,15 +9,15 @@ import FaqSection, { FaqItemData } from '../components/FaqSection';
 import SectionTitle from '../components/SectionTitle';
 import { MotionCard, MotionTypewriter } from '../components/MotionPrimitives';
 
-const COMPARE_ROWS = [
-  { feature: 'مدة الظهور', normal: '30 يوماً', superAd: '30 يوماً' },
-  { feature: 'الظهور في الصفحة الرئيسية', normal: '—', superAd: '✓' },
-  { feature: 'رفع الإعلان يومياً لأعلى القسم', normal: '—', superAd: '✓' },
-  { feature: 'مضاعفة المشاهدات', normal: 'طبيعي', superAd: 'حتى 10 أضعاف' },
-  { feature: 'عدد الصور والفيديو', normal: '13 صورة + فيديو 90 ث', superAd: '13 صورة + فيديو 90 ث' },
-  { feature: 'إشعار الباحثين المطابقين', normal: '—', superAd: 'اختياري (مجاني)' },
-  { feature: 'الاتصال داخل التطبيق', normal: '—', superAd: 'اختياري (مجاني)' },
-  { feature: 'إحصائيات المشاهدات والتفاعل', normal: '✓', superAd: '✓ متقدمة' },
+const COMPARE_ROWS: { feature: string; normal: boolean; superAd: boolean | string }[] = [
+  { feature: 'ظهور لمدة 30 يوماً', normal: true, superAd: true },
+  { feature: 'ظهور طبيعي في نتائج البحث', normal: true, superAd: true },
+  { feature: 'ظهور مميز في الصفحة الرئيسية', normal: false, superAd: true },
+  { feature: 'رفع الإعلان يومياً إلى أعلى القسم', normal: false, superAd: true },
+  { feature: 'مشاهدات تصل إلى 10 أضعاف', normal: false, superAd: true },
+  { feature: 'إشعار الباحثين المطابقين', normal: false, superAd: 'اختياري' },
+  { feature: 'الاتصال داخل التطبيق', normal: false, superAd: 'اختياري' },
+  { feature: 'الترويج على وسائل التواصل', normal: false, superAd: 'مدفوع' },
 ];
 
 const PAYMENT_METHODS = [
@@ -102,7 +102,7 @@ export default function PackagesView() {
             <Stack spacing={4}>
               <SectionTitle
                 title="قارن بين الباقات"
-                subtitle="نظرة سريعة على الفروقات بين الإعلان العادي وإعلان السوبر"
+                subtitle="ما الذي تحصل عليه في كل نوع"
               />
 
               <MotionCard hoverLift={false}>
@@ -120,7 +120,7 @@ export default function PackagesView() {
                       <Box component="tr">
                         <Box
                           component="th"
-                          sx={{ p: 2.5, textAlign: 'right', fontSize: '15px', fontWeight: 700, color: '#1e293b' }}
+                          sx={{ p: 2.5, textAlign: 'right', fontSize: '15px', fontWeight: 700, color: '#64748b' }}
                         >
                           الميزة
                         </Box>
@@ -128,13 +128,13 @@ export default function PackagesView() {
                           component="th"
                           sx={{ p: 2.5, textAlign: 'center', fontSize: '15px', fontWeight: 700, color: '#1e293b' }}
                         >
-                          إعلان عادي
+                          عادي
                         </Box>
                         <Box
                           component="th"
                           sx={{ p: 2.5, textAlign: 'center', fontSize: '15px', fontWeight: 700, color: '#2563eb' }}
                         >
-                          إعلان سوبر
+                          سوبر
                         </Box>
                       </Box>
                     </Box>
@@ -151,17 +151,19 @@ export default function PackagesView() {
                           >
                             {row.feature}
                           </Box>
-                          <Box
-                            component="td"
-                            sx={{ p: 2.25, textAlign: 'center', fontSize: '14px', color: '#64748b' }}
-                          >
-                            {row.normal}
+                          <Box component="td" sx={{ p: 2.25, textAlign: 'center', fontSize: '15px', fontWeight: 700 }}>
+                            {row.normal ? (
+                              <Box component="span" sx={{ color: '#10b981' }}>✓</Box>
+                            ) : (
+                              <Box component="span" sx={{ color: '#cbd5e1' }}>✕</Box>
+                            )}
                           </Box>
-                          <Box
-                            component="td"
-                            sx={{ p: 2.25, textAlign: 'center', fontSize: '14px', fontWeight: 600, color: '#2563eb' }}
-                          >
-                            {row.superAd}
+                          <Box component="td" sx={{ p: 2.25, textAlign: 'center', fontSize: '14px', fontWeight: 700 }}>
+                            {row.superAd === true ? (
+                              <Box component="span" sx={{ color: '#10b981', fontSize: '15px' }}>✓</Box>
+                            ) : (
+                              <Box component="span" sx={{ color: '#10b981' }}>{row.superAd}</Box>
+                            )}
                           </Box>
                         </Box>
                       ))}
