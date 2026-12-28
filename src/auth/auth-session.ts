@@ -4,6 +4,7 @@ import type { AuthFlow } from './types';
 export type PendingAuthSession = {
   flow: AuthFlow;
   identifier: string;
+  name?: string;
 };
 
 export function savePendingAuth(session: PendingAuthSession) {

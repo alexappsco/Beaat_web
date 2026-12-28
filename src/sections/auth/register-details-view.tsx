@@ -60,7 +60,7 @@ export default function RegisterDetailsView() {
     const result = await registerAccount(values);
     setSubmitting(false);
     if (result.success) {
-      savePendingAuth({ flow: 'register', identifier: values.phone });
+      savePendingAuth({ flow: 'register', identifier: values.phone, name: values.name });
       router.push(`${paths.auth.verify}?flow=register`);
     }
   });

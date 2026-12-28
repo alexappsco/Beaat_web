@@ -13,4 +13,14 @@ export const paths = {
     resetPassword: '/auth/reset-password',
     success: '/auth/success',
   },
+  account: {
+    root: '/account',
+    ads: '/account/ads',
+    messages: '/account/messages',
+    favorites: '/account/favorites',
+    wallet: '/account/wallet',
+    rewards: '/account/rewards',
+    verify: '/account/verify',
+    settings: '/account/settings',
+  },
 };

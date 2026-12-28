@@ -7,12 +7,19 @@ import Button from '@mui/material/Button';
 import Drawer from '@mui/material/Drawer';
 import Container from '@mui/material/Container';
 import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import Avatar from '@mui/material/Avatar';
 import SearchIcon from '@mui/icons-material/Search';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useTranslations } from 'next-intl';
 
 import Logo from 'src/components/logo';
+import { useAuth } from 'src/auth/auth-context';
 import { paths } from 'src/routes/paths';
 import { Link, usePathname } from 'src/i18n/routing';
 import { colors, layout } from 'src/theme/tokens';
@@ -36,12 +43,13 @@ function isActivePath(pathname: string, href: string) {
 export default function Header() {
   const t = useTranslations('Header');
   const pathname = usePathname();
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
 
   const navLinks = (
     <Stack
       direction={{ xs: 'column', md: 'row' }}
-      spacing={{ xs: 1, md: 3 }}
+      spacing={{ xs: 1, md: 2.5 }}
       alignItems={{ xs: 'stretch', md: 'center' }}
     >
       {NAV_ITEMS.map((item) => {
@@ -61,6 +69,7 @@ export default function Header() {
               px: { xs: 1, md: 0 },
               py: { xs: 1, md: 0 },
               borderRadius: 1,
+              whiteSpace: 'nowrap',
               '&:hover': { color: colors.primary },
             }}
           >
@@ -71,7 +80,7 @@ export default function Header() {
     </Stack>
   );
 
-  const actions = (
+  const guestActions = (
     <Stack direction="row" spacing={1.5} alignItems="center">
       <IconButton aria-label={t('search')} sx={{ color: colors.ink }}>
         <SearchIcon />
@@ -102,6 +111,55 @@ export default function Header() {
     </Stack>
   );
 
+  const userActions = user ? (
+    <Stack direction="row" spacing={1} alignItems="center">
+      <Box
+        component={Link}
+        href={paths.account.root}
+        onClick={() => setOpen(false)}
+        sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}
+      >
+        <Avatar src={user.avatar} alt={user.name} sx={{ width: 36, height: 36 }} />
+        <Typography sx={{ fontSize: 14, fontWeight: 600, color: colors.ink, whiteSpace: 'nowrap' }}>
+          {user.name}
+        </Typography>
+        <KeyboardArrowDownIcon sx={{ fontSize: 18, color: colors.muted }} />
+      </Box>
+      <IconButton
+        component={Link}
+        href={paths.account.favorites}
+        aria-label={t('favorites')}
+        onClick={() => setOpen(false)}
+        sx={{ color: colors.ink }}
+      >
+        <FavoriteBorderIcon />
+      </IconButton>
+      <IconButton
+        component={Link}
+        href={paths.account.messages}
+        aria-label={t('messages')}
+        onClick={() => setOpen(false)}
+        sx={{ color: colors.ink }}
+      >
+        <ChatBubbleOutlineIcon />
+      </IconButton>
+      <IconButton aria-label={t('notifications')} sx={{ color: colors.ink }}>
+        <NotificationsNoneIcon />
+      </IconButton>
+      <Button
+        component={Link}
+        href={paths.account.ads}
+        variant="contained"
+        onClick={() => setOpen(false)}
+        sx={{ whiteSpace: 'nowrap', borderRadius: '12px', px: 2 }}
+      >
+        {t('addAd')}
+      </Button>
+    </Stack>
+  ) : null;
+
+  const actions = user ? userActions : guestActions;
+
   return (
     <Box
       component="header"
@@ -118,7 +176,7 @@ export default function Header() {
         sx={{
           maxWidth: layout.container,
           height: layout.headerHeight,
-          px: { xs: 2, md: 4, lg: 10 },
+          px: { xs: 2, md: 3, lg: 4 },
         }}
       >
         <Stack
@@ -127,12 +185,12 @@ export default function Header() {
           justifyContent="space-between"
           sx={{ height: '100%' }}
         >
-          <Stack direction="row" spacing={4} alignItems="center">
+          <Stack direction="row" spacing={3} alignItems="center" sx={{ minWidth: 0 }}>
             <Logo />
             <Box sx={{ display: { xs: 'none', md: 'flex' } }}>{navLinks}</Box>
           </Stack>
 
-          <Box sx={{ display: { xs: 'none', md: 'flex' } }}>{actions}</Box>
+          <Box sx={{ display: { xs: 'none', md: 'flex' }, flexShrink: 0, marginInlineStart: 2 }}>{actions}</Box>
 
           <IconButton
             aria-label={t('menu')}
