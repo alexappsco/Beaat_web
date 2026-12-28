@@ -6,6 +6,7 @@ import ThemeProvider from 'src/theme';
 import AppChrome from 'src/layouts/app-chrome';
 import { AuthProvider } from 'src/auth/auth-context';
 import { routing } from 'src/i18n/routing';
+import HtmlAttributes from 'src/i18n/html-attributes';
 import { LocaleType, localesSettings } from 'src/i18n/config-locale';
 
 export default async function LocaleLayout({
@@ -27,6 +28,7 @@ export default async function LocaleLayout({
     <NextIntlClientProvider>
       <ThemeProvider direction={dir}>
         <AuthProvider>
+          <HtmlAttributes locale={locale} dir={dir} />
           <div dir={dir} lang={locale}>
             <AppChrome>{children}</AppChrome>
           </div>

@@ -1,5 +1,5 @@
-import AccountPlaceholder from 'src/sections/account/account-placeholder';
+import WalletView from 'src/sections/account/wallet/wallet-view';
 
 export default function AccountWalletPage() {
-  return <AccountPlaceholder titleKey="wallet" />;
+  return <WalletView />;
 }
