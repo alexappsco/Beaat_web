@@ -113,7 +113,7 @@ export default function PackagesView() {
                       <Box component="tr">
                         <Box
                           component="th"
-                          sx={{ p: 2.5, textAlign: 'right', fontSize: '15px', fontWeight: 700, color: '#64748b' }}
+                          sx={{ p: 2.5, textAlign: 'start', fontSize: '15px', fontWeight: 700, color: '#64748b' }}
                         >
                           الميزة
                         </Box>
@@ -140,7 +140,7 @@ export default function PackagesView() {
                         >
                           <Box
                             component="td"
-                            sx={{ p: 2.25, fontSize: '14px', fontWeight: 600, color: '#334155' }}
+                            sx={{ p: 2.25, textAlign: 'start', fontSize: '14px', fontWeight: 600, color: '#334155' }}
                           >
                             {row.feature}
                           </Box>
