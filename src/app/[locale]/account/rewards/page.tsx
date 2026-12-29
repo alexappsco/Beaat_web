@@ -1,5 +1,5 @@
-import AccountPlaceholder from 'src/sections/account/account-placeholder';
+import RewardsView from 'src/sections/rewards/rewards-view';
 
 export default function AccountRewardsPage() {
-  return <AccountPlaceholder titleKey="rewards" />;
+  return <RewardsView />;
 }
