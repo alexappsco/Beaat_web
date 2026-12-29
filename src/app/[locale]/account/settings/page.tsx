@@ -1,5 +1,5 @@
-import AccountPlaceholder from 'src/sections/account/shared/account-placeholder';
+import SettingsView from 'src/sections/account/settings/settings-view';
 
 export default function AccountSettingsPage() {
-  return <AccountPlaceholder titleKey="settings" />;
+  return <SettingsView />;
 }
