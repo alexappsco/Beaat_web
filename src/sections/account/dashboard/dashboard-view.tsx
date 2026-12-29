@@ -25,74 +25,29 @@ import { Link } from 'src/i18n/routing';
 import { paths } from 'src/routes/paths';
 import { colors } from 'src/theme/tokens';
 
-const STATS = [
-  { key: 'activeAds', value: '12', change: '+2', icon: CampaignOutlinedIcon },
-  { key: 'views', value: '12.4k', change: '+18%', icon: VisibilityOutlinedIcon },
-  { key: 'newMessages', value: '38', change: '+5', icon: ChatBubbleOutlineIcon },
-  { key: 'followers', value: '214', change: '+9%', icon: PeopleOutlineIcon },
-] as const;
+import {
+  getDashboardPerformance,
+  getDashboardRecentAds,
+  getDashboardStats,
+  type DashboardRange,
+  type DashboardStatKey,
+} from './dashboard-api';
 
-const WEEK_BARS = [
-  { key: 'sat', value: 42 },
-  { key: 'sun', value: 58 },
-  { key: 'mon', value: 36 },
-  { key: 'tue', value: 64 },
-  { key: 'wed', value: 48 },
-  { key: 'thu', value: 92, highlight: true },
-  { key: 'fri', value: 54 },
-] as const;
-
-const MONTH_BARS = [
-  { key: 'week1', value: 48 },
-  { key: 'week2', value: 62 },
-  { key: 'week3', value: 55 },
-  { key: 'week4', value: 88, highlight: true },
-] as const;
-
-const PERFORMANCE = {
-  week: {
-    bars: WEEK_BARS,
-    summary: [
-      { key: 'views', value: '12,408' },
-      { key: 'calls', value: '148' },
-      { key: 'messagesShort', value: '93' },
-      { key: 'favoritesShort', value: '61' },
-    ],
-  },
-  month: {
-    bars: MONTH_BARS,
-    summary: [
-      { key: 'views', value: '48,210' },
-      { key: 'calls', value: '512' },
-      { key: 'messagesShort', value: '340' },
-      { key: 'favoritesShort', value: '188' },
-    ],
-  },
-} as const;
-
-const RECENT_ADS = [
-  {
-    id: 'land-cruiser',
-    titleKey: 'adLandCruiser',
-    price: '18,750',
-    locationKey: 'locationHawalli',
-    image: '/imgs/cbca29e99e9ebdfc3c472e47c0e086402480ce2f.png',
-  },
-  {
-    id: 'g-class',
-    titleKey: 'adGClass',
-    price: '64,000',
-    locationKey: 'locationJahra',
-    image: '/imgs/cbca29e99e9ebdfc3c472e47c0e086402480ce2f.png',
-  },
-] as const;
+const STAT_ICONS: Record<DashboardStatKey, typeof CampaignOutlinedIcon> = {
+  activeAds: CampaignOutlinedIcon,
+  views: VisibilityOutlinedIcon,
+  newMessages: ChatBubbleOutlineIcon,
+  followers: PeopleOutlineIcon,
+};
 
 export default function DashboardView() {
   const t = useTranslations('Account');
   const { user } = useAuth();
-  const [range, setRange] = useState<'week' | 'month'>('week');
+  const [range, setRange] = useState<DashboardRange>('week');
   const [favorites, setFavorites] = useState<Record<string, boolean>>({});
-  const performance = PERFORMANCE[range];
+  const stats = getDashboardStats();
+  const performance = getDashboardPerformance(range);
+  const recentAds = getDashboardRecentAds();
 
   if (!user) return null;
 
@@ -140,7 +95,7 @@ export default function DashboardView() {
           </Box> */}
           <Button
             component={Link}
-            href={paths.account.ads}
+            href={paths.account.adsNew}
             variant="contained"
             sx={{ borderRadius: '12px', whiteSpace: 'nowrap', flexShrink: 0 }}
           >
@@ -197,8 +152,8 @@ export default function DashboardView() {
           gap: 2,
         }}
       >
-        {STATS.map((item) => {
-          const Icon = item.icon;
+        {stats.map((item) => {
+          const Icon = STAT_ICONS[item.key];
           return (
             <Box
               key={item.key}
@@ -281,7 +236,7 @@ export default function DashboardView() {
                   maxWidth: 36,
                   height: `${item.value}%`,
                   borderRadius: '10px 10px 4px 4px',
-                  bgcolor: 'highlight' in item && item.highlight ? colors.primary : '#BFDBFE',
+                  bgcolor: item.highlight ? colors.primary : '#BFDBFE',
                 }}
               />
               <Typography sx={{ fontSize: 12, color: colors.muted }}>{t(item.key)}</Typography>
@@ -327,7 +282,7 @@ export default function DashboardView() {
         </Stack>
 
         <Stack spacing={1.5}>
-          {RECENT_ADS.map((ad) => {
+          {recentAds.map((ad) => {
             const isFavorite = !!favorites[ad.id];
 
             return (
