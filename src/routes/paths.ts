@@ -16,6 +16,7 @@ export const paths = {
   account: {
     root: '/account',
     ads: '/account/ads',
+    adsNew: '/account/ads/new',
     messages: '/account/messages',
     favorites: '/account/favorites',
     wallet: '/account/wallet',

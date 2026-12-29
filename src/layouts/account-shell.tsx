@@ -5,23 +5,31 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 
 import { useAuth } from 'src/auth/auth-context';
-import { useRouter } from 'src/i18n/routing';
+import { usePathname, useRouter } from 'src/i18n/routing';
 import { paths } from 'src/routes/paths';
 import { colors, layout } from 'src/theme/tokens';
 
 import AccountSidebar from './account-sidebar';
 
+const PUBLIC_ACCOUNT_PATHS = [paths.account.favorites, paths.account.messages];
+
+function isActive(current: string, base: string) {
+  return current === base || current.startsWith(`${base}/`);
+}
+
 export default function AccountShell({ children }: { children: React.ReactNode }) {
   const { user, ready } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
+  const isPublicPreview = PUBLIC_ACCOUNT_PATHS.some((p) => isActive(pathname, p));
 
   useEffect(() => {
-    if (ready && !user) {
+    if (ready && !user && !isPublicPreview) {
       router.replace(paths.auth.login);
     }
-  }, [ready, user, router]);
+  }, [ready, user, router, isPublicPreview]);
 
-  if (!ready || !user) {
+  if (!ready || (!user && !isPublicPreview)) {
     return <Box sx={{ minHeight: '60vh', bgcolor: colors.background }} />;
   }
 

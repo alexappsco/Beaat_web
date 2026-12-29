@@ -1,5 +1,5 @@
-import AccountPlaceholder from 'src/sections/account/account-placeholder';
+﻿import MessagesView from 'src/sections/account/messages-view';
 
 export default function AccountMessagesPage() {
-  return <AccountPlaceholder titleKey="messages" />;
+  return <MessagesView />;
 }

@@ -45,7 +45,7 @@ export default function AccountSidebar() {
   const router = useRouter();
   const { user, logoutUser } = useAuth();
 
-  if (!user) return null;
+  const displayUser = user ?? { name: 'ضيف بيعات', avatar: '', verified: false, memberSince: 2026 };
 
   return (
     <Box
@@ -60,8 +60,8 @@ export default function AccountSidebar() {
     >
       <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
         <Box sx={{ position: 'relative' }}>
-          <Avatar src={user.avatar} alt={user.name} sx={{ width: 56, height: 56 }} />
-          {user.verified && (
+          <Avatar src={displayUser.avatar} alt={displayUser.name} sx={{ width: 56, height: 56 }} />
+          {displayUser.verified && (
             <Box
               sx={{
                 position: 'absolute',
@@ -82,9 +82,11 @@ export default function AccountSidebar() {
           )}
         </Box>
         <Box>
-          <Typography sx={{ fontWeight: 700, color: colors.ink }}>{user.name}</Typography>
+          <Typography sx={{ fontWeight: 700, color: colors.ink }}>{displayUser.name}</Typography>
           <Typography sx={{ fontSize: 13, color: colors.muted }}>
-            {t('verifiedMember', { year: user.memberSince })}
+            {user
+              ? t('verifiedMember', { year: user.memberSince })
+              : 'تصفح المفضلة والرسائل'}
           </Typography>
         </Box>
       </Stack>
@@ -123,33 +125,54 @@ export default function AccountSidebar() {
 
       <Box sx={{ height: 1, bgcolor: colors.line, my: 1.5 }} />
 
-      <Box
-        component="button"
-        type="button"
-        onClick={() => {
-          logoutUser();
-          router.push(paths.home);
-        }}
-        sx={{
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 1.25,
-          px: 1.5,
-          py: 1.25,
-          border: 0,
-          borderRadius: '12px',
-          bgcolor: 'transparent',
-          color: colors.danger,
-          fontWeight: 600,
-          fontSize: 15,
-          cursor: 'pointer',
-          fontFamily: 'inherit',
-        }}
-      >
-        <LogoutIcon sx={{ fontSize: 22 }} />
-        {t('logout')}
-      </Box>
+      {user ? (
+        <Box
+          component="button"
+          type="button"
+          onClick={() => {
+            logoutUser();
+            router.push(paths.home);
+          }}
+          sx={{
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.25,
+            px: 1.5,
+            py: 1.25,
+            border: 0,
+            borderRadius: '12px',
+            bgcolor: 'transparent',
+            color: colors.danger,
+            fontWeight: 600,
+            fontSize: 15,
+            cursor: 'pointer',
+            fontFamily: 'inherit',
+          }}
+        >
+          <LogoutIcon sx={{ fontSize: 22 }} />
+          {t('logout')}
+        </Box>
+      ) : (
+        <Box
+          component={Link}
+          href={paths.auth.login}
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.25,
+            px: 1.5,
+            py: 1.25,
+            borderRadius: '12px',
+            color: colors.primary,
+            fontWeight: 600,
+            fontSize: 15,
+          }}
+        >
+          <LogoutIcon sx={{ fontSize: 22 }} />
+          تسجيل الدخول
+        </Box>
+      )}
     </Box>
   );
 }

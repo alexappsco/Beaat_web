@@ -1,5 +1,5 @@
-import AccountPlaceholder from 'src/sections/account/account-placeholder';
+﻿import FavoritesView from 'src/sections/account/favorites-view';
 
 export default function AccountFavoritesPage() {
-  return <AccountPlaceholder titleKey="favorites" />;
+  return <FavoritesView />;
 }
