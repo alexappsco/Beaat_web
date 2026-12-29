@@ -1,5 +1,5 @@
-import AccountPlaceholder from 'src/sections/account/shared/account-placeholder';
+import VerifyView from 'src/sections/account/verify/verify-view';
 
 export default function AccountVerifyPage() {
-  return <AccountPlaceholder titleKey="verify" />;
+  return <VerifyView />;
 }
