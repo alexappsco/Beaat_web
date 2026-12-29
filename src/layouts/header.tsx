@@ -80,11 +80,48 @@ export default function Header() {
     </Stack>
   );
 
+  const quickLinks = (showNotification?: boolean) => (
+    <Stack direction="row" spacing={0.5} alignItems="center">
+      <IconButton
+        component={Link}
+        href={paths.account.favorites}
+        aria-label={t('favorites')}
+        title={t('favorites')}
+        onClick={() => setOpen(false)}
+        sx={{
+          color: isActivePath(pathname, paths.account.favorites) ? colors.primary : colors.ink,
+          bgcolor: isActivePath(pathname, paths.account.favorites) ? colors.tint : 'transparent',
+        }}
+      >
+        <FavoriteBorderIcon />
+      </IconButton>
+      <IconButton
+        component={Link}
+        href={paths.account.messages}
+        aria-label={t('messages')}
+        title={t('messages')}
+        onClick={() => setOpen(false)}
+        sx={{
+          color: isActivePath(pathname, paths.account.messages) ? colors.primary : colors.ink,
+          bgcolor: isActivePath(pathname, paths.account.messages) ? colors.tint : 'transparent',
+        }}
+      >
+        <ChatBubbleOutlineIcon />
+      </IconButton>
+      {showNotification && (
+        <IconButton aria-label={t('notifications')} sx={{ color: colors.ink }}>
+          <NotificationsNoneIcon />
+        </IconButton>
+      )}
+    </Stack>
+  );
+
   const guestActions = (
     <Stack direction="row" spacing={1.5} alignItems="center">
       <IconButton aria-label={t('search')} sx={{ color: colors.ink }}>
         <SearchIcon />
       </IconButton>
+      {quickLinks()}
       <Box
         component={Link}
         href={paths.auth.login}
@@ -125,27 +162,7 @@ export default function Header() {
         </Typography>
         <KeyboardArrowDownIcon sx={{ fontSize: 18, color: colors.muted }} />
       </Box>
-      <IconButton
-        component={Link}
-        href={paths.account.favorites}
-        aria-label={t('favorites')}
-        onClick={() => setOpen(false)}
-        sx={{ color: colors.ink }}
-      >
-        <FavoriteBorderIcon />
-      </IconButton>
-      <IconButton
-        component={Link}
-        href={paths.account.messages}
-        aria-label={t('messages')}
-        onClick={() => setOpen(false)}
-        sx={{ color: colors.ink }}
-      >
-        <ChatBubbleOutlineIcon />
-      </IconButton>
-      <IconButton aria-label={t('notifications')} sx={{ color: colors.ink }}>
-        <NotificationsNoneIcon />
-      </IconButton>
+      {quickLinks(true)}
       <Button
         component={Link}
         href={paths.account.ads}
