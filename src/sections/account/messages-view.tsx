@@ -195,8 +195,9 @@ export default function MessagesView() {
             borderRadius: '20px',
             overflow: 'hidden',
             boxShadow: shadows.card,
-            height: { xs: 'auto', md: 660 },
-            minHeight: { xs: 560, md: 660 },
+            height: { xs: 'calc(100dvh - 280px)', md: 'calc(100dvh - 240px)' },
+            minHeight: { xs: 480, md: 560 },
+            maxHeight: { md: 760 },
           }}
         >
           {/* Start / Right sidebar */}
@@ -206,6 +207,7 @@ export default function MessagesView() {
               flexDirection: 'column',
               borderInlineEnd: `1px solid ${colors.line}`,
               minWidth: 0,
+              minHeight: 0,
               height: '100%',
             }}
           >
@@ -348,6 +350,7 @@ export default function MessagesView() {
                 display: { xs: activeId ? 'flex' : 'none', md: 'flex' },
                 flexDirection: 'column',
                 minWidth: 0,
+                minHeight: 0,
                 height: '100%',
               }}
             >
@@ -466,6 +469,7 @@ export default function MessagesView() {
                 spacing={2}
                 sx={{
                   flex: 1,
+                  minHeight: 0,
                   overflowY: 'auto',
                   p: 2.5,
                   bgcolor: colors.background,
